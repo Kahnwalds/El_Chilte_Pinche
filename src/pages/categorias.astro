@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MainNav from "../components/layout/MainNav.astro";
+import Container from "../components/ui/Container.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import { categories } from "../data/categories";
+import { RECIPE_COUNT_BY_CATEGORY } from "../data/recipes";
+---
+
+<BaseLayout
+    title="Categorías | El ChiltePinche"
+    description="Navega por los pilares culinarios del norte: bebidas, cortes, guisos, mariscos y más."
+>
+    <MainNav slot="header" />
+
+    <Container class="py-space-xl">
+        <SectionHeading as="h1" size="display" uppercase title="Categorías" />
+
+        <!-- lista provisional -->
+        <ul class="mt-space-lg grid gap-space-sm sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((category) => (
+                <li class="text-on-surface">
+                    {category.name}
+                    <span class="text-on-surface-variant">
+                        {" "}
+                        · {RECIPE_COUNT_BY_CATEGORY[category.slug] ?? 0} recetas
+                    </span>
+                </li>
+            ))}
+        </ul>
+    </Container>
+</BaseLayout>

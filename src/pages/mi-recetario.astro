@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MainNav from "../components/layout/MainNav.astro";
+import Container from "../components/ui/Container.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+---
+
+<BaseLayout
+    title="Mi Recetario | El ChiltePinche"
+    description="Tus recetas favoritas del fogón norteño, guardadas en este navegador."
+>
+    <MainNav slot="header" />
+
+    <Container class="py-space-xl">
+        <SectionHeading as="h1" size="display" uppercase title="Mi Recetario" />
+
+        <!-- Página provisional. ECP-19 agrega búsqueda, filtros, grid guardado y estado vacío conectados a ECP-06. -->
+    </Container>
+</BaseLayout>

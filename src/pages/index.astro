@@ -1,16 +1,45 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MainNav from "../components/layout/MainNav.astro";
+import Container from "../components/ui/Container.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Button from "../components/ui/Button.astro";
+import { ROUTES } from "../data/routes";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="El ChiltePinche | Recetario de cocina norteña"
+	description="Recetas tradicionales del norte de México: Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas."
+>
+	<MainNav slot="header" />
+
+	<!-- Hero, carrusel, Cultura y Sabor, CTA Fogón -->
+	<Container class="py-space-2xl">
+		<SectionHeading
+			as="h1"
+			size="display"
+			align="center"
+			uppercase
+			title="ElChiltePinche"
+		/>
+		<div class="mt-space-lg flex justify-center">
+			<Button href={ROUTES.recipes} size="lg">
+				Explorar recetario norteño
+			</Button>
+		</div>
+	</Container>
+
+	<!-- Ancla acordada para el enlace "nosotros" (/#nosotros). -->
+	<section
+		id="nosotros"
+		class="scroll-mt-space-xl bg-surface-container-low py-space-2xl"
+	>
+		<Container>
+			<SectionHeading
+				title="Nosotros"
+				eyebrow="Nuestra esencia"
+				uppercase
+			/>
+		</Container>
+	</section>
+</BaseLayout>
