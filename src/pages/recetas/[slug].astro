@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
 import RecipeDetailHero from "../../components/recipe/RecipeDetailHero.astro";
-import IngredientsChecklist from "../../components/recipe/IngredientsChecklist.astro";
+import IngredientsList from "../../components/recipe/IngredientsList.astro";
 import UtensilsList from "../../components/recipe/UtensilsList.astro";
 import ChefTip from "../../components/recipe/ChefTip.astro";
 import Button from "../../components/ui/Button.astro";
@@ -30,7 +30,7 @@ const { recipe } = Astro.props;
     <RecipeDetailHero recipe={recipe} />
 
     <div class="grid gap-gutter lg:grid-cols-2">
-      <IngredientsChecklist ingredients={recipe.ingredients} servings={recipe.servings} />
+      <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
       <UtensilsList utensils={recipe.utensils}>
         {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
       </UtensilsList>
