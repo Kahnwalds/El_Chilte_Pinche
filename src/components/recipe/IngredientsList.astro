@@ -11,8 +11,8 @@ interface Props {
 const { ingredients, servings, class: className } = Astro.props;
 ---
 
-<section aria-labelledby="ingredientes-titulo" class:list={["rounded-xl border border-outline-variant bg-surface-container-lowest p-space-lg shadow-button", className]}>
-  <h2 id="ingredientes-titulo" class="font-headline-md text-headline-md uppercase text-primary">
+<section aria-labelledby="ingredientes-titulo" class:list={["rounded-2xl bg-surface-container-low p-space-lg shadow-sm", className]}>
+  <h2 id="ingredientes-titulo" class="font-headline-md text-headline-md text-on-surface">
     Ingredientes
   </h2>
   <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">
@@ -24,10 +24,10 @@ const { ingredients, servings, class: className } = Astro.props;
       ingredients.map((item) => {
         const quantity = formatQuantity(item);
         return (
-          <li class="flex items-start gap-space-sm font-body-md text-body-md text-on-surface">
-            <span class="mt-0.5 text-primary" aria-hidden="true">✦</span>
-            <span>
-              <strong class="font-bold">{item.name}</strong>
+          <li class="flex items-center gap-space-sm rounded-lg bg-surface-container/50 p-2 font-body-md text-body-md text-on-surface">
+            <span class="font-bold text-primary" aria-hidden="true">✦</span>
+            <span class="flex-1">
+              <strong class="font-semibold">{item.name}</strong>
               {quantity && <span>: {quantity}</span>}
               {item.note && <span class="text-on-surface-variant"> ({item.note})</span>}
             </span>

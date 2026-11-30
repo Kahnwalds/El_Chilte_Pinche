@@ -1,6 +1,6 @@
 ---
 import type { DetailedRecipe } from "../../types/recipe";
-import { DIFFICULTY_LABELS, SPICE_LEVEL_LABELS } from "../../types/recipe";
+import { SPICE_LEVEL_LABELS } from "../../types/recipe";
 import { categoryMap } from "../../data/categories";
 import { formatMinutes } from "../../utils/format";
 import SectionHeading from "../ui/SectionHeading.astro";
@@ -14,35 +14,34 @@ const { recipe } = Astro.props;
 const category = categoryMap[recipe.category];
 ---
 
-<section aria-label="Resumen de la receta">
-  <div>
-    <p class="font-label-lg text-label-lg uppercase tracking-widest text-secondary">
-      {category.name} · {recipe.region}
-    </p>
-    <SectionHeading
-      as="h1"
-      size="display"
-      uppercase
-      title={recipe.title}
-      description={recipe.description}
-    />
-  </div>
+<section aria-label="Resumen de la receta" class="flex min-h-[calc(100svh-12.8rem)] flex-col md:min-h-[calc(100svh-8.3rem)]">
+  <SectionHeading
+    as="h1"
+    size="display"
+    uppercase
+    eyebrow={`${category.name} · ${recipe.region}`}
+    title={recipe.title}
+    description={recipe.description}
+  />
 
-  <div class="mt-space-lg overflow-hidden rounded-xl bg-surface-container shadow-button">
-    <img
-      src={recipe.image.src}
-      alt={recipe.image.alt}
-      width="1200"
-      height="675"
-      loading="eager"
-      class="aspect-video w-full object-cover"
-    />
-  </div>
-
-  <div role="list" class="mt-space-lg grid grid-cols-2 gap-space-md rounded-xl border border-outline-variant bg-surface-container-low p-space-md md:grid-cols-4">
-    <RecipeMetaItem label="Nivel de picor" value={SPICE_LEVEL_LABELS[recipe.spiceLevel]} tone="primary" />
-    <RecipeMetaItem label="Tiempo total" value={formatMinutes(recipe.prepTimeMinutes)} />
-    <RecipeMetaItem label="Rendimiento" value={`${recipe.servings} porciones`} />
-    <RecipeMetaItem label="Dificultad" value={DIFFICULTY_LABELS[recipe.difficulty]} />
+  <div class="relative mt-space-md flex flex-1 flex-col overflow-hidden rounded-xl bg-surface-container shadow-button">
+    <div class="relative min-h-60 flex-1">
+      <img
+        src={recipe.image.src}
+        alt={recipe.image.alt}
+        width="1200"
+        height="675"
+        loading="eager"
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+    <div
+      role="list"
+      class="grid grid-cols-1 gap-space-sm bg-surface-container px-space-lg py-space-md sm:grid-cols-3 md:absolute md:inset-x-0 md:bottom-0"
+    >
+      <RecipeMetaItem label="Nivel de picor" value={SPICE_LEVEL_LABELS[recipe.spiceLevel]} tone="primary" />
+      <RecipeMetaItem label="Tiempo total" value={formatMinutes(recipe.prepTimeMinutes)} />
+      <RecipeMetaItem label="Rendimiento" value={`${recipe.servings} porciones`} />
+    </div>
   </div>
 </section>

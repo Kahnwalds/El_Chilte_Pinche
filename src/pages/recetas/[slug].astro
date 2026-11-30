@@ -7,9 +7,7 @@ import RecipeDetailHero from "../../components/recipe/RecipeDetailHero.astro";
 import IngredientsList from "../../components/recipe/IngredientsList.astro";
 import UtensilsList from "../../components/recipe/UtensilsList.astro";
 import ChefTip from "../../components/recipe/ChefTip.astro";
-import Button from "../../components/ui/Button.astro";
 import { RECIPES } from "../../data/recipes";
-import { ROUTES } from "../../data/routes";
 
 export const getStaticPaths = (() =>
   RECIPES.map((recipe) => ({
@@ -26,18 +24,18 @@ const { recipe } = Astro.props;
 >
   <MainNav slot="header" />
 
-  <Container class="space-y-space-xl py-space-xl">
-    <RecipeDetailHero recipe={recipe} />
+  <Container class="pb-space-xl pt-space-md">
+    <div class="space-y-space-xl sm:mx-4 lg:mx-8">
+      <RecipeDetailHero recipe={recipe} />
 
-    <div class="grid gap-gutter lg:grid-cols-2">
-      <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
-      <UtensilsList utensils={recipe.utensils}>
-        {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
-      </UtensilsList>
+      <div class="grid gap-gutter pt-8 lg:grid-cols-2">
+        <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
+        <UtensilsList utensils={recipe.utensils}>
+          {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
+        </UtensilsList>
+      </div>
+
+      <!-- ECP-15: aquí van los pasos de preparación y "Acompáñalo con" -->
     </div>
-
-    <!-- ECP-15: aquí van los pasos de preparación y "Acompáñalo con" -->
-
-    <Button variant="secondary" href={ROUTES.recipes}>← Volver a recetas</Button>
   </Container>
 </BaseLayout>

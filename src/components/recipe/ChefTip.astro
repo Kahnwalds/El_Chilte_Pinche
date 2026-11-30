@@ -7,9 +7,9 @@ interface Props {
 const { tip, class: className } = Astro.props;
 ---
 
-<aside class:list={["rounded-xl border-l-4 border-secondary bg-secondary-fixed p-space-md", className]} aria-label="Consejo del asador">
-  <p class="font-label-lg text-label-lg uppercase tracking-widest text-on-secondary-fixed-variant">
-    Consejo del asador
+<aside class:list={["rounded-xl bg-surface-variant p-space-md text-on-surface", className]}>
+  <p class="font-body-sm text-body-sm">
+    <span class="block font-bold">Consejo del Asador:</span>
+    {tip}
   </p>
-  <p class="mt-1 font-body-md text-body-md text-on-secondary-fixed">{tip}</p>
 </aside>
