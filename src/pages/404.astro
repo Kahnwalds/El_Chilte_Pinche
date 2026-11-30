@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MainNav from "../components/layout/MainNav.astro";
+import Container from "../components/ui/Container.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import { ROUTES } from "../data/routes";
+---
+
+<BaseLayout
+    title="Página no encontrada | El ChiltePinche"
+    description="La página que buscas no existe. Vuelve al recetario."
+    noindex
+>
+    <MainNav slot="header" />
+
+    <Container class="py-space-2xl">
+        <EmptyState
+            title="Esta receta no está en la mesa"
+            description="No encontramos la página que buscas. Revisa la dirección o vuelve al recetario."
+            actionLabel="Explorar recetas"
+            actionHref={ROUTES.recipes}
+        />
+    </Container>
+</BaseLayout>

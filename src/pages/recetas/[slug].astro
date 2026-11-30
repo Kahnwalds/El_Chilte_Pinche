@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MainNav from "../../components/layout/MainNav.astro";
+import Container from "../../components/ui/Container.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import Button from "../../components/ui/Button.astro";
+import { RECIPES } from "../../data/recipes";
+import { categoryMap } from "../../data/categories";
+import { ROUTES } from "../../data/routes";
+
+export const getStaticPaths = (() =>
+  RECIPES.map((recipe) => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }))) satisfies GetStaticPaths;
+
+const { recipe } = Astro.props;
+const category = categoryMap[recipe.category];
+---
+
+<BaseLayout
+  title={`${recipe.title} | El ChiltePinche`}
+  description={recipe.description}
+>
+  <MainNav slot="header" />
+
+  <Container class="py-space-xl">
+    <p class="font-label-lg text-label-lg uppercase tracking-widest text-secondary">
+      {category.name} · {recipe.region}
+    </p>
+    <SectionHeading
+      as="h1"
+      size="display"
+      uppercase
+      title={recipe.title}
+      description={recipe.description}
+    />
+
+    <!-- Hero, ingredientes, pasos y relacionadas se ensamblan aquí en las tarjetas de detalle de receta -->
+    <div class="mt-space-lg">
+      <Button variant="secondary" href={ROUTES.recipes}>
+        ← Volver a recetas
+      </Button>
+    </div>
+  </Container>
+</BaseLayout>

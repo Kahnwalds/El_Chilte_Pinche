@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MainNav from "../../components/layout/MainNav.astro";
+import Container from "../../components/ui/Container.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import { RECIPES } from "../../data/recipes";
+import { recipeUrl } from "../../data/routes";
+---
+
+<BaseLayout
+    title="Recetas emblemáticas | El ChiltePinche"
+    description="Explora el catálogo completo de recetas norteñas tradicionales."
+>
+    <MainNav slot="header" />
+
+    <Container class="py-space-xl">
+        <SectionHeading
+            as="h1"
+            size="display"
+            uppercase
+            title="Recetas emblemáticas"
+        />
+
+        <!-- lista provisional para validar enlaces. -->
+        <ul class="mt-space-lg grid gap-space-sm sm:grid-cols-2 lg:grid-cols-3">
+            {RECIPES.map((recipe) => (
+                <li>
+                    <a
+                        href={recipeUrl(recipe.slug)}
+                        class="text-primary hover:underline"
+                    >
+                        {recipe.title}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </Container>
+</BaseLayout>

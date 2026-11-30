@@ -1,0 +1,53 @@
+---
+/**
+ * NAVEGACIÓN PROVISIONAL (ECP-05).
+ * Permite verificar rutas, aria-current y el ancla #nosotros.
+ * ECP-09 la sustituye por SiteHeader/SiteFooter reutilizando NAV_LINKS e isActiveRoute
+ * y le agrega el contador de favoritos (ECP-06) y la búsqueda (ECP-08).
+ */
+import { NAV_LINKS, ROUTES, isActiveRoute } from "../../data/routes";
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="border-b border-outline-variant bg-surface">
+  <nav
+    aria-label="Principal"
+    class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-space-md px-margin-mobile py-space-md sm:px-margin"
+  >
+    <a
+      href={ROUTES.home}
+      class="font-headline-sm text-headline-sm text-primary"
+    >
+      El ChiltePinche
+    </a>
+
+    <ul class="flex flex-wrap items-center gap-space-lg">
+      {NAV_LINKS.map((link) => {
+        const active = isActiveRoute(link.key, pathname);
+        return (
+          <li>
+            <a
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "font-label-lg text-label-lg transition-colors hover:text-on-surface",
+                active ? "font-bold text-primary" : "text-on-surface-variant",
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <a
+      href={ROUTES.cookbook}
+      aria-current={isActiveRoute("cookbook", pathname) ? "page" : undefined}
+      class="inline-flex items-center gap-space-sm rounded-lg bg-primary-container px-space-md py-space-sm font-label-lg text-label-lg text-on-primary shadow-button transition-colors hover:bg-primary"
+    >
+      Mi Recetario
+    </a>
+  </nav>
+</header>
