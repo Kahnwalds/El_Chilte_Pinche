@@ -1,0 +1,15 @@
+---
+interface Props {
+  tip: string;
+  class?: string;
+}
+
+const { tip, class: className } = Astro.props;
+---
+
+<aside class:list={["rounded-xl bg-surface-variant p-space-md text-on-surface", className]}>
+  <p class="font-body-sm text-body-sm">
+    <span class="block font-bold">Consejo del Asador:</span>
+    {tip}
+  </p>
+</aside>

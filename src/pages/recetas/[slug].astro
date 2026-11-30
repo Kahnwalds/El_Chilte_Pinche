@@ -3,11 +3,11 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
-import SectionHeading from "../../components/ui/SectionHeading.astro";
-import Button from "../../components/ui/Button.astro";
+import RecipeDetailHero from "../../components/recipe/RecipeDetailHero.astro";
+import IngredientsList from "../../components/recipe/IngredientsList.astro";
+import UtensilsList from "../../components/recipe/UtensilsList.astro";
+import ChefTip from "../../components/recipe/ChefTip.astro";
 import { RECIPES } from "../../data/recipes";
-import { categoryMap } from "../../data/categories";
-import { ROUTES } from "../../data/routes";
 
 export const getStaticPaths = (() =>
   RECIPES.map((recipe) => ({
@@ -16,7 +16,6 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { recipe } = Astro.props;
-const category = categoryMap[recipe.category];
 ---
 
 <BaseLayout
@@ -25,23 +24,18 @@ const category = categoryMap[recipe.category];
 >
   <MainNav slot="header" />
 
-  <Container class="py-space-xl">
-    <p class="font-label-lg text-label-lg uppercase tracking-widest text-secondary">
-      {category.name} · {recipe.region}
-    </p>
-    <SectionHeading
-      as="h1"
-      size="display"
-      uppercase
-      title={recipe.title}
-      description={recipe.description}
-    />
+  <Container class="pb-space-xl pt-space-md">
+    <div class="space-y-space-xl sm:mx-4 lg:mx-8">
+      <RecipeDetailHero recipe={recipe} />
 
-    <!-- Hero, ingredientes, pasos y relacionadas se ensamblan aquí en las tarjetas de detalle de receta -->
-    <div class="mt-space-lg">
-      <Button variant="secondary" href={ROUTES.recipes}>
-        ← Volver a recetas
-      </Button>
+      <div class="grid gap-gutter pt-8 lg:grid-cols-2">
+        <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
+        <UtensilsList utensils={recipe.utensils}>
+          {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
+        </UtensilsList>
+      </div>
+
+      <!-- ECP-15: aquí van los pasos de preparación y "Acompáñalo con" -->
     </div>
   </Container>
 </BaseLayout>
