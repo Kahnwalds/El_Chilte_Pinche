@@ -1,0 +1,26 @@
+---
+import type { Utensil } from "../../types/recipe";
+
+interface Props {
+  utensils: Utensil[];
+  class?: string;
+}
+
+const { utensils, class: className } = Astro.props;
+---
+
+<section aria-labelledby="utensilios-titulo" class:list={["rounded-xl border border-outline-variant bg-surface-container-lowest p-space-lg shadow-button", className]}>
+  <h2 id="utensilios-titulo" class="font-headline-md text-headline-md uppercase text-primary">
+    Utensilios
+  </h2>
+  <ul class="mt-space-md flex flex-wrap gap-space-xs">
+    {
+      utensils.map((u) => (
+        <li class="rounded-full bg-surface-variant px-space-sm py-1 font-label-md text-label-md text-on-surface">
+          {u.name}
+        </li>
+      ))
+    }
+  </ul>
+  <slot />
+</section>
