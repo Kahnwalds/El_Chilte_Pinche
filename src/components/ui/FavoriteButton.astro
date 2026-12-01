@@ -1,0 +1,97 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  class?: string;
+}
+
+const { slug, title, class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={[
+    "flex size-9 items-center justify-center rounded-full",
+    "bg-surface-container-lowest/90 text-on-surface-variant shadow-sm backdrop-blur-sm",
+    "transition-colors hover:bg-surface-container-high",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container",
+    "aria-pressed:bg-primary-container aria-pressed:text-on-primary aria-pressed:hover:bg-primary",
+    className,
+  ]}
+  aria-pressed="false"
+  aria-label={`Guardar ${title} en favoritos`}
+  data-favorite-slug={slug}
+  data-recipe-title={title}
+>
+  <svg class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      class="bookmark-outline block"
+      d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"
+    />
+    <path
+      class="bookmark-filled hidden"
+      d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"
+    />
+  </svg>
+</button>
+
+<script>
+  import { isFavorite, toggleFavorite, onFavoritesChange } from "../../scripts/favorites";
+
+  let unsubscribe: (() => void) | undefined;
+  let clickListenerBound = false;
+
+  function syncButton(btn: HTMLButtonElement, pressed: boolean) {
+    const title = btn.dataset.recipeTitle ?? "receta";
+    btn.setAttribute("aria-pressed", String(pressed));
+    btn.setAttribute(
+      "aria-label",
+      pressed ? `Quitar ${title} de favoritos` : `Guardar ${title} en favoritos`,
+    );
+
+    const outline = btn.querySelector(".bookmark-outline");
+    const filled = btn.querySelector(".bookmark-filled");
+    outline?.classList.toggle("hidden", pressed);
+    outline?.classList.toggle("block", !pressed);
+    filled?.classList.toggle("hidden", !pressed);
+    filled?.classList.toggle("block", pressed);
+  }
+
+  function onFavoriteClick(event: MouseEvent) {
+    if (!(event.target instanceof Element)) return;
+    const btn = event.target.closest<HTMLButtonElement>("[data-favorite-slug]");
+    const slug = btn?.dataset.favoriteSlug;
+    if (!btn || !slug) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    syncButton(btn, toggleFavorite(slug));
+  }
+
+  function initFavoriteButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-favorite-slug]");
+
+    buttons.forEach((btn) => {
+      const slug = btn.dataset.favoriteSlug;
+      if (!slug) return;
+
+      syncButton(btn, isFavorite(slug));
+    });
+
+    if (!clickListenerBound) {
+      document.addEventListener("click", onFavoriteClick, true);
+      clickListenerBound = true;
+    }
+
+    unsubscribe?.();
+    unsubscribe = onFavoritesChange(({ slugs }) => {
+      document.querySelectorAll<HTMLButtonElement>("[data-favorite-slug]").forEach((btn) => {
+        const slug = btn.dataset.favoriteSlug;
+        if (slug) syncButton(btn, slugs.includes(slug));
+      });
+    });
+  }
+
+  initFavoriteButtons();
+  document.addEventListener("astro:after-swap", initFavoriteButtons);
+</script>

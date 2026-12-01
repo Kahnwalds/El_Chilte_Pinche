@@ -1,0 +1,34 @@
+---
+import type { Recipe } from "../../types/recipe";
+import RecipeCard from "../recipes/RecipeCard.astro";
+
+interface Props {
+  recipes: Recipe[];
+}
+
+const { recipes } = Astro.props;
+---
+
+<ul
+  id="featured-recipes-track"
+  data-carousel-track
+  role="list"
+  aria-label="Recetas destacadas"
+  aria-roledescription="carrusel"
+  tabindex="0"
+  class="mt-space-md flex touch-pan-x gap-gutter overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-container scroll-auto"
+>
+  {recipes.map((recipe, index) => (
+    <li
+      data-carousel-card
+      data-carousel-copy="original"
+      class="w-[min(82vw,18rem)] shrink-0 sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_4.5rem)/4)]"
+    >
+      <RecipeCard
+        recipe={recipe}
+        loading={index < 4 ? "eager" : "lazy"}
+        class="h-full"
+      />
+    </li>
+  ))}
+</ul>

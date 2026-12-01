@@ -1,0 +1,46 @@
+---
+import type { Recipe } from "../../types/recipe";
+import Container from "../ui/Container.astro";
+import FeaturedCarouselControls from "./FeaturedCarouselControls.astro";
+import FeaturedRecipeTrack from "./FeaturedRecipeTrack.astro";
+
+interface Props {
+  recipes: Recipe[];
+}
+
+const { recipes } = Astro.props;
+---
+
+<section
+  data-featured-carousel
+  aria-labelledby="featured-recipes-title"
+  class="bg-surface py-space-xl"
+>
+  <Container>
+    <div class="flex items-end justify-between gap-space-md">
+      <h2
+        id="featured-recipes-title"
+        class="font-headline-lg text-headline-lg text-on-surface"
+      >
+        Platillos Legendarios
+      </h2>
+      <FeaturedCarouselControls disabled={recipes.length <= 1} />
+    </div>
+
+    {
+      recipes.length > 0 ? (
+        <FeaturedRecipeTrack recipes={recipes} />
+      ) : (
+        <p class="mt-space-md font-body-md text-body-md text-on-surface-variant">
+          No hay platillos destacados disponibles.
+        </p>
+      )
+    }
+  </Container>
+</section>
+
+<script>
+  import { bindFeaturedCarousels } from "../../scripts/featured-recipes-carousel";
+
+  bindFeaturedCarousels();
+</script>
