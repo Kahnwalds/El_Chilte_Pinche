@@ -7,6 +7,8 @@ import RecipeDetailHero from "../../components/recipe/RecipeDetailHero.astro";
 import IngredientsList from "../../components/recipe/IngredientsList.astro";
 import UtensilsList from "../../components/recipe/UtensilsList.astro";
 import ChefTip from "../../components/recipe/ChefTip.astro";
+import PreparationSteps from "../../components/recipe/PreparationSteps.astro";
+import RelatedRecipes from "../../components/recipe/RelatedRecipes.astro";
 import { RECIPES } from "../../data/recipes";
 
 export const getStaticPaths = (() =>
@@ -16,6 +18,10 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { recipe } = Astro.props;
+
+const related = (recipe.pairingSlugs ?? [])
+  .map((slug) => RECIPES.find((r) => r.slug === slug))
+  .filter((r): r is NonNullable<typeof r> => r !== undefined);
 ---
 
 <BaseLayout
@@ -35,7 +41,8 @@ const { recipe } = Astro.props;
         </UtensilsList>
       </div>
 
-      <!-- ECP-15: aquí van los pasos de preparación y "Acompáñalo con" -->
+      <PreparationSteps steps={recipe.preparationSteps} />
+      <RelatedRecipes recipes={related} />
     </div>
   </Container>
 </BaseLayout>
