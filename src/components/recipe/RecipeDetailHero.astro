@@ -5,6 +5,7 @@ import { categoryMap } from "../../data/categories";
 import { formatMinutes } from "../../utils/format";
 import SectionHeading from "../ui/SectionHeading.astro";
 import RecipeMetaItem from "../ui/RecipeMetaItem.astro";
+import FavoriteButton from "../ui/FavoriteButton.astro";
 
 interface Props {
   recipe: DetailedRecipe;
@@ -33,6 +34,11 @@ const category = categoryMap[recipe.category];
         height="675"
         loading="eager"
         class="absolute inset-0 size-full object-cover"
+      />
+      <FavoriteButton
+        slug={recipe.slug}
+        title={recipe.title}
+        class="absolute right-3 top-3 z-10"
       />
     </div>
     <div
