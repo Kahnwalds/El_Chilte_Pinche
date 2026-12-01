@@ -4,7 +4,11 @@ import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import Button from "../components/ui/Button.astro";
+import FeaturedRecipesCarousel from "../components/carousel/FeaturedRecipesCarousel.astro";
+import { RECIPES } from "../data/recipes";
 import { ROUTES } from "../data/routes";
+
+const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 ---
 
 <BaseLayout
@@ -28,6 +32,8 @@ import { ROUTES } from "../data/routes";
 			</Button>
 		</div>
 	</Container>
+
+	<FeaturedRecipesCarousel recipes={featuredRecipes} />
 
 	<!-- Ancla acordada para el enlace "nosotros" (/#nosotros). -->
 	<section

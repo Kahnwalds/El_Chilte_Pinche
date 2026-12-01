@@ -39,6 +39,7 @@ const { slug, title, class: className } = Astro.props;
   import { isFavorite, toggleFavorite, onFavoritesChange } from "../../scripts/favorites";
 
   let unsubscribe: (() => void) | undefined;
+  let clickListenerBound = false;
 
   function syncButton(btn: HTMLButtonElement, pressed: boolean) {
     const title = btn.dataset.recipeTitle ?? "receta";
@@ -56,6 +57,17 @@ const { slug, title, class: className } = Astro.props;
     filled?.classList.toggle("block", pressed);
   }
 
+  function onFavoriteClick(event: MouseEvent) {
+    if (!(event.target instanceof Element)) return;
+    const btn = event.target.closest<HTMLButtonElement>("[data-favorite-slug]");
+    const slug = btn?.dataset.favoriteSlug;
+    if (!btn || !slug) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    syncButton(btn, toggleFavorite(slug));
+  }
+
   function initFavoriteButtons() {
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-favorite-slug]");
 
@@ -64,16 +76,12 @@ const { slug, title, class: className } = Astro.props;
       if (!slug) return;
 
       syncButton(btn, isFavorite(slug));
-
-      if (btn.dataset.favInit) return;
-      btn.dataset.favInit = "1";
-
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        syncButton(btn, toggleFavorite(slug));
-      });
     });
+
+    if (!clickListenerBound) {
+      document.addEventListener("click", onFavoriteClick, true);
+      clickListenerBound = true;
+    }
 
     unsubscribe?.();
     unsubscribe = onFavoritesChange(({ slugs }) => {
