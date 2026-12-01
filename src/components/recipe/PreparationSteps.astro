@@ -1,0 +1,39 @@
+---
+import type { PreparationStep } from "../../types/recipe";
+
+interface Props {
+  steps: PreparationStep[];
+}
+
+const { steps } = Astro.props;
+const sorted = [...steps].sort((a, b) => a.order - b.order);
+---
+
+<section aria-labelledby="pasos-titulo">
+  <div class="flex items-center gap-2">
+    <span class="size-3 rounded-full bg-primary" aria-hidden="true"></span>
+    <h2 id="pasos-titulo" class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface">
+      Preparación paso a paso
+    </h2>
+  </div>
+
+  <ol class="mt-space-md grid grid-cols-1 gap-space-md md:grid-cols-2">
+    {
+      sorted.map((step) => (
+        <li class="group rounded-2xl bg-surface-container-low p-space-lg shadow-sm transition-all hover:bg-surface-container">
+          <div>
+            <span class="mb-space-sm block font-display text-display leading-none text-primary" aria-hidden="true">
+              {step.order}.
+            </span>
+            <h3 class="mb-space-xs font-headline-sm text-headline-sm text-on-surface">
+              <span class="sr-only">Paso {step.order}: </span>{step.title}
+            </h3>
+            <p class="font-body-md text-body-md leading-relaxed text-on-surface-variant">
+              {step.description}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

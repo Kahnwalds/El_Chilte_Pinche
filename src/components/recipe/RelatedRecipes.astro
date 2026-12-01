@@ -1,0 +1,38 @@
+---
+import type { Recipe } from "../../types/recipe";
+import { categoryMap } from "../../data/categories";
+import { recipeUrl } from "../../data/routes";
+
+interface Props {
+  /** Recetas ya resueltas a partir de `pairingSlugs`. */
+  recipes: Recipe[];
+}
+
+const { recipes } = Astro.props;
+---
+
+{
+  recipes.length > 0 && (
+    <section aria-labelledby="relacionadas-titulo" class="rounded-2xl bg-surface-container p-space-lg shadow-md">
+      <h2 id="relacionadas-titulo" class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface">
+        Acompáñalo con:
+      </h2>
+      <ul class="mt-space-sm grid grid-cols-1 gap-space-sm md:grid-cols-3">
+        {recipes.map((r) => (
+          <li>
+            <a
+              href={`${recipeUrl(r.slug)}/`}
+              class="block h-full rounded-xl border border-outline-variant/30 bg-surface-container-lowest p-space-sm shadow-sm transition-all hover:shadow-md focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
+                {categoryMap[r.category].name}
+              </span>
+              <span class="mt-1 block font-headline-sm text-headline-sm text-on-surface">{r.title}</span>
+              <span class="mt-1 line-clamp-2 block font-body-sm text-body-sm text-on-surface-variant">{r.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
