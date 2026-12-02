@@ -3,8 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
 import SectionHeading from "../../components/ui/SectionHeading.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
 import { RECIPES } from "../../data/recipes";
-import { recipeUrl } from "../../data/routes";
+import { ROUTES, recipeUrl } from "../../data/routes";
+import { buildSearchText } from "../../utils/search";
 ---
 
 <BaseLayout
@@ -21,10 +23,29 @@ import { recipeUrl } from "../../data/routes";
             title="Recetas emblemáticas"
         />
 
+        <p
+            data-search-status
+            aria-live="polite"
+            hidden
+            class="mt-space-md font-body-md text-body-md text-on-surface-variant"
+        ></p>
+
+        <div data-search-empty hidden class="mt-space-lg">
+            <EmptyState
+                title="No encontramos recetas con ese término"
+                description="Prueba con otra palabra del nombre o de la descripción, o revisa el catálogo completo."
+                actionLabel="Ver todas las recetas"
+                actionHref={ROUTES.recipes}
+            />
+        </div>
+
         <!-- lista provisional para validar enlaces. -->
-        <ul class="mt-space-lg grid gap-space-sm sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+            data-recipe-list
+            class="mt-space-lg grid gap-space-sm sm:grid-cols-2 lg:grid-cols-3"
+        >
             {RECIPES.map((recipe) => (
-                <li>
+                <li data-recipe-item data-search-text={buildSearchText(recipe)}>
                     <a
                         href={recipeUrl(recipe.slug)}
                         class="text-primary hover:underline"
@@ -36,3 +57,9 @@ import { recipeUrl } from "../../data/routes";
         </ul>
     </Container>
 </BaseLayout>
+
+<script>
+    import { bindSearchResults } from "../../scripts/search-results";
+
+    bindSearchResults();
+</script>
