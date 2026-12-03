@@ -3,9 +3,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
 import SectionHeading from "../../components/ui/SectionHeading.astro";
+import Badge from "../../components/ui/Badge.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
+import RecipeCard from "../../components/recipes/RecipeCard.astro";
 import { RECIPES } from "../../data/recipes";
-import { ROUTES, recipeUrl } from "../../data/routes";
+import { ROUTES } from "../../data/routes";
 import { buildSearchText } from "../../utils/search";
 ---
 
@@ -15,13 +17,19 @@ import { buildSearchText } from "../../utils/search";
 >
     <MainNav slot="header" />
 
-    <Container class="py-space-xl">
-        <SectionHeading
-            as="h1"
-            size="display"
-            uppercase
-            title="Recetas emblemáticas"
-        />
+    <Container class="pt-space-lg pb-space-xl">
+        <div class="flex flex-wrap items-end justify-between gap-space-md">
+            <SectionHeading
+                as="h1"
+                size="display"
+                uppercase
+                title="Recetas emblemáticas"
+                description="Explora nuestra colección completa de recetas norteñas tradicionales: desde guisados al carbón de mezquite hasta los auténticos caldos y postres de la región."
+            />
+            <Badge tone="primary" class="shrink-0">
+                {RECIPES.length} Recetas registradas
+            </Badge>
+        </div>
 
         <p
             data-search-status
@@ -39,19 +47,19 @@ import { buildSearchText } from "../../utils/search";
             />
         </div>
 
-        <!-- lista provisional para validar enlaces. -->
         <ul
+            role="list"
             data-recipe-list
-            class="mt-space-lg grid gap-space-sm sm:grid-cols-2 lg:grid-cols-3"
+            class="mt-space-sm grid gap-gutter sm:grid-cols-2 lg:grid-cols-3"
         >
-            {RECIPES.map((recipe) => (
+            {RECIPES.map((recipe, index) => (
                 <li data-recipe-item data-search-text={buildSearchText(recipe)}>
-                    <a
-                        href={recipeUrl(recipe.slug)}
-                        class="text-primary hover:underline"
-                    >
-                        {recipe.title}
-                    </a>
+                    <RecipeCard
+                        recipe={recipe}
+                        loading={index < 3 ? "eager" : "lazy"}
+                        showCategory
+                        class="h-full"
+                    />
                 </li>
             ))}
         </ul>

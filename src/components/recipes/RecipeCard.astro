@@ -1,0 +1,80 @@
+---
+import type { Recipe } from "../../types/recipe";
+import { categoryMap } from "../../data/categories";
+import { recipeUrl } from "../../data/routes";
+import RecipeCardImage from "./RecipeCardImage.astro";
+import RecipeCardMeta from "./RecipeCardMeta.astro";
+import FavoriteButton from "../ui/FavoriteButton.astro";
+
+interface Props {
+  recipe: Recipe;
+  variant?: "default" | "compact";
+  loading?: "eager" | "lazy";
+  showCategory?: boolean;
+  class?: string;
+}
+
+const {
+  recipe,
+  variant = "default",
+  loading = "lazy",
+  showCategory = false,
+  class: className,
+} = Astro.props;
+
+const href = recipeUrl(recipe.slug);
+const isCompact = variant === "compact";
+const categoryName = showCategory ? categoryMap[recipe.category]?.name : undefined;
+---
+
+<article
+  class:list={[
+    "group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-outline-variant/40 bg-surface-container-lowest shadow-sm transition-all hover:border-primary/40 hover:shadow-md",
+    { "max-w-[280px]": isCompact },
+    className,
+  ]}
+>
+  <RecipeCardImage image={recipe.image} loading={loading} />
+  <FavoriteButton slug={recipe.slug} title={recipe.title} class="absolute right-3 top-3 z-10" />
+
+  <div class:list={["flex flex-1 flex-col gap-space-xs", isCompact ? "p-3" : "p-4"]}>
+    <RecipeCardMeta
+      prepTimeMinutes={recipe.prepTimeMinutes}
+      spiceLevel={recipe.spiceLevel}
+      categoryName={categoryName}
+    />
+
+    <h3
+      class:list={[
+        "wrap-break-word font-headline-sm text-headline-sm text-on-surface",
+        isCompact ? "line-clamp-1" : "line-clamp-2",
+      ]}
+    >
+      <a
+        href={href}
+        class="after:absolute after:inset-0 hover:text-primary focus-visible:text-primary focus-visible:outline-none"
+      >
+        {recipe.title}
+      </a>
+    </h3>
+
+    <p
+      class:list={[
+        "wrap-break-word font-body-sm text-body-sm text-on-surface-variant",
+        isCompact ? "line-clamp-2" : "line-clamp-3",
+      ]}
+    >
+      {recipe.description}
+    </p>
+
+    <span
+      class="mt-auto inline-flex items-center gap-1 pt-space-xs font-label-lg text-label-lg text-primary transition-colors group-hover:text-primary-container"
+      aria-hidden="true"
+    >
+      Ver receta
+      <svg class="size-4 transition-transform motion-safe:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+      </svg>
+    </span>
+  </div>
+</article>

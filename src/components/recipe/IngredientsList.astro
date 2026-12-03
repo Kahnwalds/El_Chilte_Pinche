@@ -1,0 +1,39 @@
+---
+import type { Ingredient } from "../../types/recipe";
+import { formatQuantity } from "../../utils/format";
+
+interface Props {
+  ingredients: Ingredient[];
+  servings: number;
+  class?: string;
+}
+
+const { ingredients, servings, class: className } = Astro.props;
+---
+
+<section aria-labelledby="ingredientes-titulo" class:list={["rounded-2xl bg-surface-container-low p-space-lg shadow-sm", className]}>
+  <h2 id="ingredientes-titulo" class="font-headline-md text-headline-md text-on-surface">
+    Ingredientes
+  </h2>
+  <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">
+    Para {servings} porciones.
+  </p>
+
+  <ul class="mt-space-md space-y-space-sm">
+    {
+      ingredients.map((item) => {
+        const quantity = formatQuantity(item);
+        return (
+          <li class="flex items-center gap-space-sm rounded-lg bg-surface-container/50 p-2 font-body-md text-body-md text-on-surface">
+            <span class="font-bold text-primary" aria-hidden="true">✦</span>
+            <span class="flex-1">
+              <strong class="font-semibold">{item.name}</strong>
+              {quantity && <span>: {quantity}</span>}
+              {item.note && <span class="text-on-surface-variant"> ({item.note})</span>}
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
