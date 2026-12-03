@@ -3,9 +3,11 @@
  * NAVEGACIÓN PROVISIONAL (ECP-05).
  * Permite verificar rutas, aria-current y el ancla #nosotros.
  * ECP-09 la sustituye por SiteHeader/SiteFooter reutilizando NAV_LINKS e isActiveRoute
- * y le agrega el contador de favoritos (ECP-06) y la búsqueda (ECP-08).
+ * y le agrega el contador de favoritos (ECP-06). El buscador (ECP-08) ya vive aquí
+ * como <SearchInput />; ECP-09 solo debe moverlo.
  */
 import { NAV_LINKS, ROUTES, isActiveRoute } from "../../data/routes";
+import SearchInput from "../ui/SearchInput.astro";
 
 const pathname = Astro.url.pathname;
 ---
@@ -41,6 +43,8 @@ const pathname = Astro.url.pathname;
         );
       })}
     </ul>
+
+    <SearchInput class="order-last lg:order-0 lg:w-72" />
 
     <a
       href={ROUTES.cookbook}
