@@ -1,0 +1,76 @@
+---
+/**
+*Encabezado del ECP-10
+*/
+
+import Badge from "../ui/Badge.astro";
+
+
+interface Props {
+  eyebrow?: string;
+  brand?: string;
+  description?: string;
+  chips?: readonly string[];
+  class?: string;
+}
+
+const {
+  eyebrow = "Lo mejor de la cocina NORTEÑA",
+  brand = "ELCHILTEPINCHE",
+  description = "Descubre el pulso gastronómico de Sonora, Sinaloa, Chihuahua, Coahuila y Nuevo León. Recetas de rancho, cortes al asador y salsas machas bravas.",
+  chips = [],
+  class: className,
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    "relative isolate w-full overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface px-margin-mobile pb-space-xl pt-space-xl sm:px-margin",
+    className,
+  ]}
+>
+  <!-- Resplandor ambiental: decorativo, no captura clics ni afecta el texto -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[350px] w-[700px] max-w-none -translate-x-1/2 rounded-full bg-secondary-container/10 blur-3xl"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute right-0 top-1/4 -z-10 size-80 rounded-full bg-primary/5 blur-2xl"
+  >
+  </div>
+
+  <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+    <p
+      class="mb-1 font-label-lg text-label-lg uppercase tracking-widest text-secondary"
+    >
+      {eyebrow}
+    </p>
+    <h1
+      class="break-words font-display text-display-mobile font-extrabold uppercase tracking-tight text-primary sm:text-display"
+    >
+      {brand}
+    </h1>
+    <p
+      class="mt-space-sm max-w-xl font-body-lg text-body-md text-on-surface-variant sm:text-body-lg"
+    >
+      {description}
+    </p>
+
+    {
+      chips.length > 0 && (
+        <ul
+          class="mt-space-md flex flex-wrap items-center justify-center gap-2"
+          aria-label="Categorías del recetario"
+        >
+          {chips.map((chip) => (
+            <li>
+              <Badge text={chip} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
