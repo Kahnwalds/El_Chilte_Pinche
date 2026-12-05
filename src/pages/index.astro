@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
-import Button from "../components/ui/Button.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import FogonCallout from "../components/home/FogonCallout.astro";
 import FeaturedRecipesCarousel from "../components/carousel/FeaturedRecipesCarousel.astro";
 import { RECIPES } from "../data/recipes";
-import { ROUTES } from "../data/routes";
 
 const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 ---
@@ -17,21 +17,7 @@ const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 >
 	<MainNav slot="header" />
 
-	<!-- Hero, carrusel, Cultura y Sabor, CTA Fogón -->
-	<Container class="py-space-2xl">
-		<SectionHeading
-			as="h1"
-			size="display"
-			align="center"
-			uppercase
-			title="ElChiltePinche"
-		/>
-		<div class="mt-space-lg flex justify-center">
-			<Button href={ROUTES.recipes} size="lg">
-				Explorar recetario norteño
-			</Button>
-		</div>
-	</Container>
+	<HomeHero />
 
 	<FeaturedRecipesCarousel recipes={featuredRecipes} />
 
@@ -48,4 +34,6 @@ const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 			/>
 		</Container>
 	</section>
+
+	<FogonCallout />
 </BaseLayout>
