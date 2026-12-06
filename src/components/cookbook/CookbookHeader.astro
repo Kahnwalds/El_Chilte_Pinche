@@ -1,0 +1,144 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import FilterChip from "../ui/FilterChip.astro";
+import { categories } from "../../data/categories";
+import { ROUTES } from "../../data/routes";
+
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<section
+    aria-label="Mi Recetario"
+    class:list={["flex flex-col gap-space-md", className]}
+>
+    <div class="flex flex-wrap items-end justify-between gap-space-md">
+        <div class="min-w-0">
+            <SectionHeading
+                as="h1"
+                size="display"
+                uppercase
+                title="Mi Recetario"
+                description="Tu colección personal de recetas norteñas. Guarda tus favoritas con el marcador de cada tarjeta y encuéntralas aquí; se quedan en este navegador."
+            />
+            <Badge tone="primary" class="mt-space-sm">
+                <svg
+                    slot="icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="size-3.5 fill-current"
+                >
+                    <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                </svg>
+                <span data-cookbook-count aria-live="polite">
+                    Cargando…
+                </span>
+            </Badge>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="flex flex-wrap gap-space-sm">
+            <Button href={ROUTES.recipes} variant="secondary" size="sm">
+                <svg
+                    slot="icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="size-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="11" cy="11" r="7" />
+                    <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+                </svg>
+                Explorar recetas
+            </Button>
+            <Button href={ROUTES.categories} variant="secondary" size="sm">
+                <svg
+                    slot="icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="size-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        stroke-linejoin="round"
+                        d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+                    />
+                </svg>
+                Ver categorías
+            </Button>
+        </div>
+    </div>
+
+    <div
+        data-cookbook-tools
+        hidden
+        class="flex flex-col gap-space-sm rounded-2xl bg-surface-container-low p-space-md"
+    >
+        <div class="relative md:max-w-md">
+            <label for="cookbook-search" class="sr-only">
+                Buscar en mi recetario
+            </label>
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-on-surface-variant"
+            >
+                <circle cx="11" cy="11" r="7" />
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m20 20-3.5-3.5"
+                />
+            </svg>
+            <input
+                id="cookbook-search"
+                type="search"
+                data-cookbook-search
+                placeholder="Buscar en mi recetario..."
+                maxlength="100"
+                autocomplete="off"
+                class="w-full rounded-full bg-surface-container-lowest py-space-sm pl-10 pr-space-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+            />
+        </div>
+
+        <div
+            role="group"
+            aria-label="Filtrar por categoría"
+            class="-mx-space-md flex min-w-0 snap-x gap-space-xs overflow-x-auto px-space-md pb-1 scrollbar-thin md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+        >
+            <FilterChip
+                text="Todas"
+                value=""
+                active
+                data-filter-group="category"
+                class="snap-start"
+            />
+            {categories.map((category) => (
+                <FilterChip
+                    text={category.name}
+                    value={category.slug}
+                    data-filter-group="category"
+                    class="snap-start"
+                />
+            ))}
+        </div>
+    </div>
+
+    <p
+        data-cookbook-status
+        aria-live="polite"
+        class="font-body-md text-body-md text-on-surface-variant"
+    ></p>
+</section>

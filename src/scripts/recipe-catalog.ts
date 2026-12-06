@@ -6,6 +6,7 @@ import {
     type CatalogItem,
     type Filters,
 } from './recipe-filters';
+import { pageFromClick, updatePagination } from './pagination';
 import { SEARCH_PARAM } from '../utils/search';
 
 type Item = CatalogItem & { element: HTMLElement };
@@ -59,15 +60,7 @@ export function initRecipeCatalog(): void {
         // Grid y paginación
         list.hidden = total === 0;
         $('[data-recipe-empty]')!.hidden = total > 0;
-        $('[data-pagination]')!.hidden = p.totalPages <= 1;
-        $<HTMLButtonElement>('[data-page-prev]')!.disabled = page === 1;
-        $<HTMLButtonElement>('[data-page-next]')!.disabled = page === p.totalPages;
-        $$('[data-page]').forEach((btn) => {
-            const n = Number(btn.dataset.page);
-            btn.parentElement!.hidden = n > p.totalPages;
-            if (n === page) btn.setAttribute('aria-current', 'page');
-            else btn.removeAttribute('aria-current');
-        });
+        updatePagination(page, p.totalPages);
     }
 
     function setFilter(change: Partial<Filters>) {
@@ -85,12 +78,10 @@ export function initRecipeCatalog(): void {
     document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         const chip = target?.closest<HTMLElement>('[data-filter-group]');
-        const pageBtn = target?.closest<HTMLElement>('[data-page]');
+        const nextPage = pageFromClick(target, page);
 
         if (chip) setFilter({ [chip.dataset.filterGroup!]: chip.dataset.filter ?? '' });
-        else if (pageBtn) goToPage(Number(pageBtn.dataset.page));
-        else if (target?.closest('[data-page-prev]')) goToPage(page - 1);
-        else if (target?.closest('[data-page-next]')) goToPage(page + 1);
+        else if (nextPage !== null) goToPage(nextPage);
         else if (target?.closest('[data-catalog-clear]')) {
             $$<HTMLInputElement>('[data-search-input]').forEach((input) => (input.value = ''));
             history.replaceState(null, '', location.pathname); // quita ?q= de la URL

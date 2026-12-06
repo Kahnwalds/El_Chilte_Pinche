@@ -1,0 +1,82 @@
+---
+/**
+ * Imprime un botón por cada página posible updatePagination() de
+ * src/scripts/pagination.ts oculta los que sobran y marca la pagina actual
+ */
+import Button from "../ui/Button.astro";
+
+interface Props {
+    /** Máximo de páginas que puede llegar a haber. */
+    totalPages: number;
+    /** Si es true, empieza oculta hasta que el script la muestre. */
+    hidden?: boolean;
+}
+
+const { totalPages, hidden = totalPages <= 1 } = Astro.props;
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+<nav
+    data-pagination
+    aria-label="Paginación de recetas"
+    hidden={hidden}
+    class="flex items-center justify-center gap-space-xs"
+>
+    <Button variant="secondary" size="sm" data-page-prev disabled>
+        <svg
+            slot="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="size-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 12H5m6 6-6-6 6-6"
+            />
+        </svg>
+        <span class="sr-only sm:not-sr-only">Anterior</span>
+    </Button>
+
+    <ul role="list" class="flex flex-wrap items-center justify-center gap-1">
+        {pages.map((n) => (
+            <li>
+                <button
+                    type="button"
+                    data-page={n}
+                    aria-label={`Página ${n}`}
+                    aria-current={n === 1 ? "page" : undefined}
+                    class="inline-flex size-9 items-center justify-center rounded-full font-label-lg text-label-lg text-on-surface transition-colors hover:bg-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container aria-[current=page]:bg-primary aria-[current=page]:text-on-primary"
+                >
+                    {n}
+                </button>
+            </li>
+        ))}
+    </ul>
+
+    <Button
+        variant="secondary"
+        size="sm"
+        data-page-next
+        disabled={totalPages <= 1}
+    >
+        <span class="sr-only sm:not-sr-only">Siguiente</span>
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            class="size-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 12h14m-6-6 6 6-6 6"
+            />
+        </svg>
+    </Button>
+</nav>

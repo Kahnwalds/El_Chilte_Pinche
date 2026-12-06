@@ -2,7 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
-import SectionHeading from "../components/ui/SectionHeading.astro";
+import CookbookHeader from "../components/cookbook/CookbookHeader.astro";
+import SavedRecipesGrid from "../components/cookbook/SavedRecipesGrid.astro";
+import { RECIPES } from "../data/recipes";
 ---
 
 <BaseLayout
@@ -11,9 +13,14 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
 >
     <MainNav slot="header" />
 
-    <Container class="py-space-xl">
-        <SectionHeading as="h1" size="display" uppercase title="Mi Recetario" />
-
-        <!-- Página provisional. ECP-19 agrega búsqueda, filtros, grid guardado y estado vacío conectados a ECP-06. -->
+    <Container class="flex flex-col gap-space-lg pt-space-lg pb-space-xl">
+        <CookbookHeader />
+        <SavedRecipesGrid recipes={RECIPES} />
     </Container>
 </BaseLayout>
+
+<script>
+    import { initCookbook } from "../scripts/cookbook";
+
+    initCookbook();
+</script>
