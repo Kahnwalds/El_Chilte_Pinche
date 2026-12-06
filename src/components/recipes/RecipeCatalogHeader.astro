@@ -1,0 +1,136 @@
+---
+/**
+ * Encabezado del catálogo (ECP-17): título, contador de resultados, chips de
+ * categoría / región / picor y selector de orden.
+ *
+ * Cada chip publica su selección con `data-filter-group` (campo del filtro:
+ * category | region | spice) y `data-filter` (valor; "" = todas). El chip activo
+ * lleva `aria-pressed="true"`. La lógica vive en src/scripts/recipe-catalog.ts.
+ */
+import SectionHeading from "../ui/SectionHeading.astro";
+import Badge from "../ui/Badge.astro";
+import FilterChip from "../ui/FilterChip.astro";
+import { categories } from "../../data/categories";
+import { REGIONS, SPICE_LEVELS, SPICE_LEVEL_LABELS } from "../../types/recipe";
+import { PAGE_SIZE, SORT_OPTIONS } from "../../scripts/recipe-filters";
+
+interface Props {
+    /** Total de recetas del catálogo (estado inicial del contador). */
+    total: number;
+    class?: string;
+}
+
+const { total, class: className } = Astro.props;
+
+const groups = [
+    {
+        id: "category",
+        label: "Categoría",
+        allLabel: "Todas",
+        options: categories.map((c) => ({ value: c.slug, label: c.name })),
+    },
+    {
+        id: "region",
+        label: "Región",
+        allLabel: "Todas",
+        options: REGIONS.map((r) => ({ value: r, label: r })),
+    },
+    {
+        id: "spice",
+        label: "Nivel de picor",
+        allLabel: "Todos",
+        options: SPICE_LEVELS.map((s) => ({
+            value: s,
+            label: SPICE_LEVEL_LABELS[s],
+        })),
+    },
+];
+
+const countLabel = (n: number) => `${n} ${n === 1 ? "receta" : "recetas"}`;
+---
+
+<section
+    data-catalog-header
+    aria-label="Filtros del catálogo"
+    class:list={["flex flex-col gap-space-md", className]}
+>
+    <div class="flex flex-wrap items-end justify-between gap-space-md">
+        <div class="min-w-0">
+            <SectionHeading
+                as="h1"
+                size="display"
+                uppercase
+                title="Recetas emblemáticas"
+                description="Explora nuestra colección completa de recetas norteñas tradicionales: desde guisados al carbón de mezquite hasta los auténticos caldos y postres de la región."
+            />
+        </div>
+        <Badge tone="primary" class="shrink-0">
+            <span data-catalog-count>{countLabel(total)}</span>
+        </Badge>
+    </div>
+
+    <div class="flex flex-col gap-space-sm rounded-2xl bg-surface-container-low p-space-md">
+        {groups.map((group) => (
+            <div
+                role="group"
+                aria-labelledby={`filter-${group.id}-label`}
+                class="flex min-w-0 flex-col gap-space-xs md:flex-row md:items-center md:gap-space-md"
+            >
+                <span
+                    id={`filter-${group.id}-label`}
+                    class="shrink-0 font-label-md text-label-md uppercase text-on-surface-variant md:w-28"
+                >
+                    {group.label}
+                </span>
+                <div class="-mx-space-md flex min-w-0 snap-x gap-space-xs overflow-x-auto px-space-md pb-1 scrollbar-thin md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+                    <FilterChip
+                        text={group.allLabel}
+                        value=""
+                        active
+                        data-filter-group={group.id}
+                        class="snap-start"
+                    />
+                    {group.options.map((option) => (
+                        <FilterChip
+                            text={option.label}
+                            value={option.value}
+                            data-filter-group={group.id}
+                            class="snap-start"
+                        />
+                    ))}
+                </div>
+            </div>
+        ))}
+
+        <div class="mt-space-xs flex flex-wrap items-center justify-between gap-space-sm border-t border-outline-variant/50 pt-space-sm">
+            <button
+                type="button"
+                data-catalog-clear
+                hidden
+                class="rounded-lg px-space-xs py-1 font-label-lg text-label-lg text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+            >
+                Limpiar filtros
+            </button>
+
+            <label class="flex items-center gap-space-xs font-label-lg text-label-lg text-on-surface-variant">
+                Ordenar por
+                <select
+                    data-catalog-sort
+                    class="rounded-lg border border-outline-variant bg-surface-container-lowest px-space-sm py-1.5 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+                >
+                    {SORT_OPTIONS.map((option) => (
+                        <option value={option.value}>{option.label}</option>
+                    ))}
+                </select>
+            </label>
+        </div>
+    </div>
+
+    <p
+        data-catalog-status
+        aria-live="polite"
+        class="font-body-md text-body-md text-on-surface-variant"
+    >
+        Mostrando 1–{Math.min(total, PAGE_SIZE)} de {total}
+    </p>
+</section>
