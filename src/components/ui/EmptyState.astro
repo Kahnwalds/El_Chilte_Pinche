@@ -34,4 +34,7 @@ const { title, description, actionLabel, actionHref, class: className } = Astro.
     )
   }
   {actionLabel && actionHref && <Button href={actionHref} size="lg">{actionLabel}</Button>}
+  <!-- Acción personalizada (por ejemplo, un botón que no navega) -->
+  <slot name="action" />
+
 </div>

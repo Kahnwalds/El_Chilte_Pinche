@@ -2,9 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
-import SectionHeading from "../../components/ui/SectionHeading.astro";
-import Badge from "../../components/ui/Badge.astro";
-import RecipeCard from "../../components/recipes/RecipeCard.astro";
+import RecipeCatalogHeader from "../../components/recipes/RecipeCatalogHeader.astro";
+import RecipeGrid from "../../components/recipes/RecipeGrid.astro";
 import { RECIPES } from "../../data/recipes";
 ---
 
@@ -14,31 +13,14 @@ import { RECIPES } from "../../data/recipes";
 >
     <MainNav slot="header" />
 
-    <Container class="pt-space-lg pb-space-xl">
-        <div class="flex flex-wrap items-end justify-between gap-space-md">
-            <SectionHeading
-                as="h1"
-                size="display"
-                uppercase
-                title="Recetas emblemáticas"
-                description="Explora nuestra colección completa de recetas norteñas tradicionales: desde guisados al carbón de mezquite hasta los auténticos caldos y postres de la región."
-            />
-            <Badge tone="primary" class="shrink-0">
-                {RECIPES.length} Recetas registradas
-            </Badge>
-        </div>
-
-        <ul role="list" class="mt-space-sm grid gap-gutter sm:grid-cols-2 lg:grid-cols-3">
-            {RECIPES.map((recipe, index) => (
-                <li>
-                    <RecipeCard
-                        recipe={recipe}
-                        loading={index < 3 ? "eager" : "lazy"}
-                        showCategory
-                        class="h-full"
-                    />
-                </li>
-            ))}
-        </ul>
+    <Container class="flex flex-col gap-space-lg pt-space-lg pb-space-xl">
+        <RecipeCatalogHeader total={RECIPES.length} />
+        <RecipeGrid recipes={RECIPES} />
     </Container>
 </BaseLayout>
+
+<script>
+    import { initRecipeCatalog } from "../../scripts/recipe-catalog";
+
+    initRecipeCatalog();
+</script>
