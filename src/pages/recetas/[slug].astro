@@ -13,6 +13,7 @@ import ChefTip from "../../components/recipe/ChefTip.astro";
 import PreparationSteps from "../../components/recipe/PreparationSteps.astro";
 import RelatedRecipes from "../../components/recipe/RelatedRecipes.astro";
 import { RECIPES } from "../../data/recipes";
+import { getRelatedRecipes } from "../../utils/related";
 
 /** Genera las rutas estáticas a partir del catálogo completo de recetas. */
 export const getStaticPaths = (() =>
@@ -23,10 +24,8 @@ export const getStaticPaths = (() =>
 
 const { recipe } = Astro.props;
 
-/** Resuelve los slugs de maridaje/acompañamiento (`pairingSlugs`) a objetos de receta completos. */
-const related = (recipe.pairingSlugs ?? [])
-  .map((slug) => RECIPES.find((r) => r.slug === slug))
-  .filter((r): r is NonNullable<typeof r> => r !== undefined);
+/** Siempre 3 sugerencias: primero `pairingSlugs`, luego se completa con otras recetas. */
+const related = getRelatedRecipes(recipe, RECIPES);
 ---
 
 <BaseLayout
@@ -40,7 +39,8 @@ const related = (recipe.pairingSlugs ?? [])
       <RecipeDetailHero recipe={recipe} />
 
       <div class="grid gap-gutter pt-8 lg:grid-cols-2">
-        <IngredientsList slug={recipe.slug} ingredients={recipe.ingredients} servings={recipe.servings} />        <UtensilsList utensils={recipe.utensils}>
+        <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
+        <UtensilsList utensils={recipe.utensils}>
           {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
         </UtensilsList>
       </div>
