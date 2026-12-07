@@ -1,0 +1,61 @@
+---
+import type { Category } from '../../types/category';
+import { ROUTES } from '../../data/routes';
+
+interface Props {
+  category: Category;
+  /** Recetas de la categoría (se muestra como insignia sobre el nombre). */
+  recipeCount?: number;
+  loading?: "eager" | "lazy";
+  class?: string;
+}
+
+const { category, recipeCount, loading = "lazy", class: className } = Astro.props;
+// Aún no existe una página por categoría: se enlaza al catálogo prefiltrado.
+const href = `${ROUTES.recipes}?category=${category.slug}`;
+---
+
+<article
+  data-category-card
+  data-tags={category.filterTags.join(" ")}
+  class:list={[
+    "group relative isolate aspect-[15/16] overflow-hidden rounded-xl bg-inverse-surface shadow-sm transition-shadow hover:shadow-md focus-within:shadow-md",
+    className,
+  ]}
+>
+  <img
+    src={category.image.src}
+    alt={category.image.alt}
+    width="600"
+    height="640"
+    loading={loading}
+    decoding="async"
+    class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+  >
+  </div>
+
+  <div class="absolute inset-x-0 bottom-0 flex min-w-0 flex-col gap-space-xs p-space-md text-white">
+    {
+      recipeCount !== undefined && (
+        <span class="mb-space-xs inline-flex w-fit rounded-full bg-black/45 px-2 py-0.5 font-label-sm text-label-sm uppercase text-white backdrop-blur-sm">
+          {recipeCount} {recipeCount === 1 ? "receta" : "recetas"}
+        </span>
+      )
+    }
+    <h2 class="wrap-break-word font-headline-md text-headline-md uppercase">
+      <a
+        href={href}
+        class="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary-container"
+      >
+        {category.name}
+      </a>
+    </h2>
+    <p class="line-clamp-3 wrap-break-word font-body-sm text-body-sm text-white/90">
+      {category.description}
+    </p>
+  </div>
+</article>

@@ -1,0 +1,29 @@
+---
+import CategoryCard from './CategoryCard.astro';
+import { categories } from '../../data/categories';
+import { RECIPE_COUNT_BY_CATEGORY } from '../../data/recipes';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<ul
+  role="list"
+  data-category-list
+  aria-label="Categorías de recetas"
+  class:list={["grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3", className]}
+>
+  {categories.map((category, index) => (
+    <li data-category-item>
+      <CategoryCard
+        category={category}
+        recipeCount={RECIPE_COUNT_BY_CATEGORY[category.slug] ?? 0}
+        loading={index < 3 ? "eager" : "lazy"}
+        class="h-full w-full"
+      />
+    </li>
+  ))}
+</ul>
