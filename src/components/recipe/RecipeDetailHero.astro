@@ -47,9 +47,24 @@ const category = categoryMap[recipe.category];
       role="list"
       class="grid grid-cols-1 gap-space-sm bg-surface-container px-space-lg py-space-md sm:grid-cols-3 md:absolute md:inset-x-0 md:bottom-0"
     >
-      <RecipeMetaItem label="Nivel de picor" value={SPICE_LEVEL_LABELS[recipe.spiceLevel]} tone="primary" />
-      <RecipeMetaItem label="Tiempo total" value={formatMinutes(recipe.prepTimeMinutes)} />
-      <RecipeMetaItem label="Rendimiento" value={`${recipe.servings} porciones`} />
+      <RecipeMetaItem label="Nivel de picor" value={SPICE_LEVEL_LABELS[recipe.spiceLevel]} tone="primary">
+        <svg slot="icon" class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2c.7 3.2-1.2 5.4-2.8 7.1C7.8 10.6 7 12.1 7 14a5 5 0 0 0 10 0c0-3.2-2.2-5.7-5-12zm0 15a2 2 0 0 1-2-2c0-1 .5-1.8 1.4-2.8.4.9 1.6 1.8 1.6 2.8a1 1 0 0 1-1 2z" />
+        </svg>
+      </RecipeMetaItem>
+      <RecipeMetaItem label="Tiempo total" value={formatMinutes(recipe.prepTimeMinutes)}>
+        <svg slot="icon" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+        </svg>
+      </RecipeMetaItem>
+      <RecipeMetaItem label="Rendimiento" value={`${recipe.servings} porciones`}>
+        <svg slot="icon" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+          <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.4c1.8.8 3 2.6 3 5.6" />
+        </svg>
+      </RecipeMetaItem>
     </div>
   </div>
 </section>
