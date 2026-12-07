@@ -29,9 +29,15 @@ export function initRecipeCatalog(): void {
         prepTimeMinutes: Number(el.dataset.prepTime),
     }));
 
-    // El buscador del header llega como ?q=
-    const query = new URLSearchParams(location.search).get(SEARCH_PARAM)?.trim() ?? '';
-    let filters: Filters = { ...DEFAULT_FILTERS, query };
+    // El buscador del header llega como ?q= y las tarjetas de Categorías como ?category=
+    const params = new URLSearchParams(location.search);
+    const query = params.get(SEARCH_PARAM)?.trim() ?? '';
+    // Solo se acepta una categoría que tenga chip; cualquier otro valor se ignora.
+    const categoryParam = params.get('category') ?? '';
+    const category = $$('[data-filter-group="category"]').some((chip) => chip.dataset.filter === categoryParam)
+        ? categoryParam
+        : '';
+    let filters: Filters = { ...DEFAULT_FILTERS, query, category };
     let page = 1;
 
     function render() {
@@ -84,7 +90,7 @@ export function initRecipeCatalog(): void {
         else if (nextPage !== null) goToPage(nextPage);
         else if (target?.closest('[data-catalog-clear]')) {
             $$<HTMLInputElement>('[data-search-input]').forEach((input) => (input.value = ''));
-            history.replaceState(null, '', location.pathname); // quita ?q= de la URL
+            history.replaceState(null, '', location.pathname); // quita ?q= y ?category= de la URL
             setFilter({ ...DEFAULT_FILTERS, sort: filters.sort });
         }
     });

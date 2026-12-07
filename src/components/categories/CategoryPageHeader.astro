@@ -1,16 +1,16 @@
 ---
-/**
- * Encabezado de Categorías (ECP-21): título, texto editorial, contador real y cinta de filtros.
- */
-import SectionHeading from '../ui/SectionHeading.astro';
-import Badge from '../ui/Badge.astro';
-import FilterChip from '../ui/FilterChip.astro';
-import { CATEGORY_FILTERS, ALL_CATEGORIES_FILTER } from "../../data/category-filters";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Badge from "../ui/Badge.astro";
+import FilterChip from "../ui/FilterChip.astro";
+import {
+  CATEGORY_FILTERS,
+  ALL_CATEGORIES_FILTER,
+} from "../../data/category-filters";
 
 interface Props {
-    /** Número real de categorías */
-    total: number;
-    class?: string;
+  /** Número real de categorías */
+  total: number;
+  class?: string;
 }
 
 const { total, class: className } = Astro.props;
@@ -32,7 +32,9 @@ const countLabel = `${total} ${total === 1 ? "categoría" : "categorías"}`;
       />
     </div>
     <Badge tone="primary" class="shrink-0">
-      <span data-category-count>{countLabel}</span>
+      <span data-category-count aria-live="polite">
+        {countLabel}
+      </span>
     </Badge>
   </div>
 

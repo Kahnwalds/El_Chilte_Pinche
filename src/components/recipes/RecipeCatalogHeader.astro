@@ -1,12 +1,4 @@
 ---
-/**
- * Encabezado del catálogo (ECP-17): título, contador de resultados, chips de
- * categoría / región / picor y selector de orden.
- *
- * Cada chip publica su selección con `data-filter-group` (campo del filtro:
- * category | region | spice) y `data-filter` (valor; "" = todas). El chip activo
- * lleva `aria-pressed="true"`. La lógica vive en src/scripts/recipe-catalog.ts.
- */
 import SectionHeading from "../ui/SectionHeading.astro";
 import Badge from "../ui/Badge.astro";
 import FilterChip from "../ui/FilterChip.astro";
@@ -116,7 +108,7 @@ const countLabel = (n: number) => `${n} ${n === 1 ? "receta" : "recetas"}`;
                 Ordenar por
                 <select
                     data-catalog-sort
-                    class="rounded-lg border border-outline-variant bg-surface-container-lowest px-space-sm py-1.5 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+                    class="select-themed rounded-lg border border-outline-variant bg-surface-container-lowest px-space-sm py-1.5 font-body-sm text-body-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
                 >
                     {SORT_OPTIONS.map((option) => (
                         <option value={option.value}>{option.label}</option>
