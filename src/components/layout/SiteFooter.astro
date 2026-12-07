@@ -5,7 +5,6 @@
  * Parte CSS del diseño de la interfaz de usuario.
  */
 import { SITE } from '../../data/site';
-import BrandMark from '../ui/BrandMark.astro';
 import Badge from '../ui/Badge.astro'
 
 const { contact } = SITE;
@@ -18,10 +17,14 @@ const heading = "mb-space-md font-label-lg text-label-lg uppercase text-on-surfa
     <div class="mb-space-xl grid grid-cols-1 gap-gutter md:grid-cols-4">
       <div class="flex flex-col gap-space-sm md:col-span-2">
         <div class="flex flex-wrap items-center gap-space-sm">
-          <BrandMark class="size-8" />
-          <span class="font-headline-sm text-headline-sm text-primary"
-            >{SITE.name}</span
-          >
+          <img
+            src="/images/logotipo.webp"
+            alt={SITE.name}
+            width="2528"
+            height="1684"
+            decoding="async"
+            class="h-16 w-auto object-contain"
+          />
           <Badge text={SITE.seal} />
         </div>
         <p class="max-w-sm font-body-sm text-body-sm text-on-surface-variant">
