@@ -1,5 +1,7 @@
 ---
 import CategoryCard from './CategoryCard.astro';
+import EmptyState from '../ui/EmptyState.astro';
+import Button from '../ui/Button.astro';
 import { categories } from '../../data/categories';
 import { RECIPE_COUNT_BY_CATEGORY } from '../../data/recipes';
 
@@ -27,3 +29,13 @@ const { class: className } = Astro.props;
     </li>
   ))}
 </ul>
+
+<!-- ECP-22: ningún filtro coincide -->
+<div data-category-empty hidden>
+  <EmptyState
+    title="No hay categorías con ese filtro"
+    description="Ninguna categoría coincide con la etiqueta elegida. Vuelve a ver todas las categorías."
+  >
+    <Button slot="action" size="lg" data-category-reset>Ver todas las categorías</Button>
+  </EmptyState>
+</div>
