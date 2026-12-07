@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import HomeHero from "../components/home/HomeHero.astro";
@@ -15,7 +14,6 @@ const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 	title="El ChiltePinche | Recetario de cocina norteña"
 	description="Recetas tradicionales del norte de México: Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas."
 >
-	<MainNav slot="header" />
 
 	<HomeHero />
 
@@ -24,7 +22,7 @@ const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 	<!-- Ancla acordada para el enlace "nosotros" (/#nosotros). -->
 	<section
 		id="nosotros"
-		class="scroll-mt-space-xl bg-surface-container-low py-space-2xl"
+		class="scroll-mt-24 bg-surface-container-low py-space-2xl"
 	>
 		<Container>
 			<SectionHeading

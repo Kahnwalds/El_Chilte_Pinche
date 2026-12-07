@@ -1,0 +1,202 @@
+---
+/**
+ * Encabezado del sitio web, que incluye el logo, el nombre del sitio y los enlaces de navegación a Mi Recetario.
+ */
+import { NAV_LINKS, ROUTES, isActiveRoute } from '../../data/routes';
+import { SITE } from '../../data/site';
+import BrandMark from '../ui/BrandMark.astro';
+import SearchInput from '../ui/SearchInput.astro';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+
+const linkBase="font-label-lg text-label-lg transition-colors hover:text-on-surface";
+const links = NAV_LINKS.map((link) => ({
+  ...link,
+  active: isActiveRoute(link.key, currentPath),
+}));
+const cookbookActive = isActiveRoute("cookbook", currentPath);
+---
+
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-outline-variant/60 bg-surface/90 shadow-header backdrop-blur-xl"
+>
+  <div
+    class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-gutter px-margin-mobile sm:px-margin"
+  >
+    <a
+      href={ROUTES.home}
+      class="flex shrink-0 items-center gap-space-sm font-headline-sm text-headline-sm text-primary"
+    >
+      <BrandMark class="size-9" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <SearchInput
+      id="search-desktop"
+      placeholder="¿Qué se te antoja cocinar hoy?"
+      class="hidden max-w-md flex-1 lg:block"
+    />
+
+    <nav aria-label="Principal" class="hidden shrink-0 lg:block">
+      <ul class="flex items-center gap-space-lg">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                class:list={[
+                  linkBase,
+                  link.active ? "font-bold text-primary" : "text-on-surface-variant",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-space-sm">
+      <a
+        href={ROUTES.cookbook}
+        aria-current={cookbookActive ? "page" : undefined}
+        class="inline-flex items-center gap-space-sm rounded-lg bg-primary-container px-space-md py-space-sm font-label-lg text-label-lg text-on-primary shadow-button transition-colors hover:bg-primary aria-[current=page]:bg-primary"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          class="size-[18px]"
+          aria-hidden="true"
+        >
+          <path d="M7 3h10a1 1 0 0 1 1 1v17l-6-3-6 3V4a1 1 0 0 1 1-1Z"></path>
+        </svg>
+        <span class="sr-only sm:not-sr-only">Mi Recetario</span>
+        <span
+          data-favorites-count
+          class="rounded-full bg-on-primary px-1.5 py-0.5 font-label-sm text-label-sm font-bold leading-none text-primary"
+          >0</span
+        >
+        <span class="sr-only">guardadas</span>
+      </a>
+
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú"
+        class="inline-flex size-10 items-center justify-center rounded-lg text-on-surface transition-colors hover:bg-surface-container-high lg:hidden"
+      >
+        <svg
+          data-icon-open
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="size-6"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          data-icon-close
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="hidden size-6"
+          aria-hidden="true"
+        >
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div
+    id="mobile-menu"
+    data-menu-panel
+    hidden
+    class="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-outline-variant/60 bg-surface lg:hidden"
+  >
+    <div class="mx-auto max-w-7xl px-margin-mobile py-space-md sm:px-margin">
+      <SearchInput
+        id="search-mobile"
+        placeholder="¿Qué se te antoja cocinar hoy?"
+      />
+      <nav aria-label="Principal (móvil)" class="mt-space-md">
+        <ul class="flex flex-col">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={link.active ? "page" : undefined}
+                  class:list={[
+                    "block rounded-lg px-space-md py-space-md font-label-lg text-label-lg transition-colors hover:bg-surface-container-high",
+                    link.active
+                      ? "bg-surface-container-low font-bold text-primary"
+                      : "text-on-surface-variant",
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { bindFavoritesCounter } from "../../scripts/favorites-ui";
+
+  bindFavoritesCounter();
+
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const panel = header?.querySelector<HTMLElement>("[data-menu-panel]");
+  const iconOpen = toggle?.querySelector("[data-icon-open]");
+  const iconClose = toggle?.querySelector("[data-icon-close]");
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  }
+
+  toggle?.addEventListener("click", () =>
+    setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+  // Cierra al elegir un enlace (también el ancla #nosotros, que no recarga).
+  panel?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) setOpen(false);
+  });
+  header?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  // Al pasar a escritorio el panel deja de aplicar: se restablece cerrado.
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>

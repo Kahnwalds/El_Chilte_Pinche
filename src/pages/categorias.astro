@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
 import SectionHeading from "../components/ui/SectionHeading.astro";
 import { categories } from "../data/categories";
@@ -11,7 +10,6 @@ import { RECIPE_COUNT_BY_CATEGORY } from "../data/recipes";
     title="Categorías | El ChiltePinche"
     description="Navega por los pilares culinarios del norte: bebidas, cortes, guisos, mariscos y más."
 >
-    <MainNav slot="header" />
 
     <Container class="py-space-xl">
         <SectionHeading as="h1" size="display" uppercase title="Categorías" />
