@@ -4,7 +4,6 @@
  */
 import { NAV_LINKS, ROUTES, isActiveRoute } from '../../data/routes';
 import { SITE } from '../../data/site';
-import BrandMark from '../ui/BrandMark.astro';
 import SearchInput from '../ui/SearchInput.astro';
 
 interface Props {
@@ -29,10 +28,16 @@ const cookbookActive = isActiveRoute("cookbook", currentPath);
   >
     <a
       href={ROUTES.home}
-      class="flex shrink-0 items-center gap-space-sm font-headline-sm text-headline-sm text-primary"
+      class="flex shrink-0 items-center"
+      aria-label={SITE.name}
     >
-      <BrandMark class="size-9" />
-      <span>{SITE.name}</span>
+      <img
+        src="/images/logotipo.webp"
+        alt={SITE.name}
+        width="2528"
+        height="1684"
+        class="h-16 w-auto object-contain"
+      />
     </a>
 
     <SearchInput
