@@ -16,7 +16,7 @@ const { recipes } = Astro.props;
       <h2 id="relacionadas-titulo" class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface">
         Acompáñalo con:
       </h2>
-      <ul class="mt-space-md grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-space-md grid grid-cols-1 gap-gutter md:grid-cols-3">
         {recipes.map((recipe) => (
           <li class="flex">
             <RecipeCard recipe={recipe} showCategory class="w-full" />
