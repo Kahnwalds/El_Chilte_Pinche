@@ -3,6 +3,7 @@
 // ECP-12 · Sección "Nuestra esencia / Nosotros" (destino del enlace /#nosotros)
 import Container from "../ui/Container.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
+import { RECIPES } from "../../data/recipes";
 
 interface Stat {
   value: string;
@@ -29,20 +30,19 @@ const {
     "Queremos que cualquier persona, sin importar dónde se encuentre, domine la técnica del marinado perfecto, logre la textura exacta de una tortilla que se infla en el comal y comprenda que la comida norteña es generosa, franca y hecha para compartirse alrededor de la mesa.",
   ],
   image = {
-    src: "/images/recipes/tortillas/tortillas-de-maiz-azul.webp",
-    alt: "Una abuela y su nieta preparando mole en una cocina de rancho con cazuelas de barro y chiles secos",
-    width: 1200,
-    height: 800,
+    src: "/images/logotipo.webp",
+    alt: "Logotipo de El ChiltePinche, comida sonorense",
+    width: 2528,
+    height: 1684,
   },
   stats = [
-    { value: "+120", label: "Recetas Testeadas", color: "text-primary" },
+    { value: String(RECIPES.length), label: "Recetas disponibles", color: "text-primary" },
     { value: "5", label: "Estados Norteños", color: "text-secondary" },
     { value: "100%", label: "Sazón Auténtico", color: "text-tertiary" },
   ],
 } = Astro.props;
 ---
 
-<!-- Cifras +120, 5 y 100%: contenido de marca pendiente de validación (ECP-12). -->
 <section id={id} aria-label={title} class="scroll-mt-24 bg-surface-container-low py-space-2xl">
   <Container>
     <div class="grid gap-10 md:grid-cols-2 md:items-stretch md:gap-14">
@@ -95,7 +95,7 @@ const {
           height={image.height}
           loading="lazy"
           decoding="async"
-          class="aspect-[3/2] size-full rounded-lg object-cover shadow-md md:aspect-auto"
+          class="aspect-[3/2] size-full object-contain md:aspect-auto"
         />
       </div>
     </div>
