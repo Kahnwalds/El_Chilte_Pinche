@@ -45,6 +45,7 @@ const totalPages = Math.max(1, Math.ceil(recipes.length / PAGE_SIZE));
                     recipe={recipe}
                     loading={index < 3 ? "eager" : "lazy"}
                     showCategory
+                    headingLevel="h2"
                     class="h-full"
                 />
             </li>
@@ -55,6 +56,7 @@ const totalPages = Math.max(1, Math.ceil(recipes.length / PAGE_SIZE));
         <EmptyState
             title="No encontramos recetas con esos filtros"
             description="Prueba con otra palabra o quita alguno de los filtros para ver más resultados."
+            as="h2"
         >
             <svg
                 slot="icon"

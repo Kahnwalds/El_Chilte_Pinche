@@ -7,11 +7,12 @@ interface Props {
   /** Texto y destino del botón de recuperación. Si falta alguno, no se muestra el botón. */
   actionLabel?: string;
   actionHref?: string;
+  /** Nivel del título (h1 en la página 404; h2 bajo el h1 de una página). */
+  as?: "h1" | "h2" | "h3";
   class?: string;
 }
 
-const { title, description, actionLabel, actionHref, class: className } = Astro.props;
----
+const { title, description, actionLabel, actionHref, as: Heading = "h3", class: className } = Astro.props;---
 
 <div
   class:list={[
@@ -25,7 +26,7 @@ const { title, description, actionLabel, actionHref, class: className } = Astro.
   >
     <slot name="icon" />
   </div>
-  <h3 class="mb-space-xs font-headline-md text-headline-md text-on-surface">{title}</h3>
+  <Heading class="mb-space-xs font-headline-md text-headline-md text-on-surface">{title}</Heading>
   {
     description && (
       <p class="mb-space-lg max-w-md font-body-md text-body-md text-on-surface-variant">
