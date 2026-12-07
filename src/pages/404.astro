@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MainNav from "../components/layout/MainNav.astro";
 import Container from "../components/ui/Container.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import { ROUTES } from "../data/routes";
@@ -11,7 +10,6 @@ import { ROUTES } from "../data/routes";
     description="La página que buscas no existe. Vuelve al recetario."
     noindex
 >
-    <MainNav slot="header" />
 
     <Container class="py-space-2xl">
         <EmptyState

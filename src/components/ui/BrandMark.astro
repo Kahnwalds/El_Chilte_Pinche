@@ -1,0 +1,25 @@
+---
+/**
+ * Isotipo de la marca (Elemento decorativo) 
+ */
+
+/** Props para el componente */
+interface Props {
+    class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "inline-flex shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary",
+    className ?? "size-9",
+  ]}
+>
+  <svg viewBox="0 0 24 24" fill="currentColor" class="size-3/5">
+    <path
+      d="M12 2c.3 2.6-.8 4.2-2.2 5.8C8.3 9.5 7 11 7 13.5a5 5 0 0 0 10 0c0-1.7-.7-3-1.6-4.2-.2 1.1-.8 1.9-1.6 2.3.5-3.5-.3-7.4-1.8-9.6Z"
+    ></path>
+  </svg>
+</span>

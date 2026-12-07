@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
 import RecipeCatalogHeader from "../../components/recipes/RecipeCatalogHeader.astro";
 import RecipeGrid from "../../components/recipes/RecipeGrid.astro";
@@ -11,7 +10,6 @@ import { RECIPES } from "../../data/recipes";
     title="Recetas emblemáticas | El ChiltePinche"
     description="Explora el catálogo completo de recetas norteñas tradicionales."
 >
-    <MainNav slot="header" />
 
     <Container class="flex flex-col gap-space-lg pt-space-lg pb-space-xl">
         <RecipeCatalogHeader total={RECIPES.length} />

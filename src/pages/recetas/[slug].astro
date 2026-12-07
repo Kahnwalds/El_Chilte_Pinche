@@ -1,7 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MainNav from "../../components/layout/MainNav.astro";
 import Container from "../../components/ui/Container.astro";
 import RecipeDetailHero from "../../components/recipe/RecipeDetailHero.astro";
 import IngredientsList from "../../components/recipe/IngredientsList.astro";
@@ -28,7 +27,6 @@ const related = (recipe.pairingSlugs ?? [])
   title={`${recipe.title} | El ChiltePinche`}
   description={recipe.description}
 >
-  <MainNav slot="header" />
 
   <Container class="pb-space-xl pt-space-md">
     <div class="space-y-space-xl sm:mx-4 lg:mx-8">
