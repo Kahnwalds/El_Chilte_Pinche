@@ -1,4 +1,8 @@
 ---
+/**
+ * Página dinámica de detalle de receta (ECP-16)
+ * Muestra la receta completa, incluyendo ingredientes, utensilios, pasos de preparación y recetas relacionadas.
+ */
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/ui/Container.astro";
@@ -10,6 +14,7 @@ import PreparationSteps from "../../components/recipe/PreparationSteps.astro";
 import RelatedRecipes from "../../components/recipe/RelatedRecipes.astro";
 import { RECIPES } from "../../data/recipes";
 
+/** Genera las rutas estáticas a partir del catálogo completo de recetas. */
 export const getStaticPaths = (() =>
   RECIPES.map((recipe) => ({
     params: { slug: recipe.slug },
@@ -18,6 +23,7 @@ export const getStaticPaths = (() =>
 
 const { recipe } = Astro.props;
 
+/** Resuelve los slugs de maridaje/acompañamiento (`pairingSlugs`) a objetos de receta completos. */
 const related = (recipe.pairingSlugs ?? [])
   .map((slug) => RECIPES.find((r) => r.slug === slug))
   .filter((r): r is NonNullable<typeof r> => r !== undefined);
@@ -26,6 +32,7 @@ const related = (recipe.pairingSlugs ?? [])
 <BaseLayout
   title={`${recipe.title} | El ChiltePinche`}
   description={recipe.description}
+  image={recipe.image.src}
 >
 
   <Container class="pb-space-xl pt-space-md">
@@ -33,8 +40,7 @@ const related = (recipe.pairingSlugs ?? [])
       <RecipeDetailHero recipe={recipe} />
 
       <div class="grid gap-gutter pt-8 lg:grid-cols-2">
-        <IngredientsList ingredients={recipe.ingredients} servings={recipe.servings} />
-        <UtensilsList utensils={recipe.utensils}>
+        <IngredientsList slug={recipe.slug} ingredients={recipe.ingredients} servings={recipe.servings} />        <UtensilsList utensils={recipe.utensils}>
           {recipe.chefTip && <ChefTip tip={recipe.chefTip} class="mt-space-md" />}
         </UtensilsList>
       </div>
