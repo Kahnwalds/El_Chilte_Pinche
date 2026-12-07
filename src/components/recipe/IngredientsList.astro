@@ -1,22 +1,37 @@
 ---
+/**
+ * Checklist de ingredientes del detalle de la receta (ECP-16)
+ * Sincroniza el estado de los ingredientes con `localStorage` para que se mantenga
+ */
 import type { Ingredient } from "../../types/recipe";
 import { formatQuantity } from "../../utils/format";
 
 interface Props {
+  /** Identificador único (slug) de la receta para persistir el progreso en `localStorage`. */
+  slug: string;
+  /** Listado de ingredientes de la receta. */
   ingredients: Ingredient[];
+  /** Número de porciones base de la receta. */
   servings: number;
+  /** Clases CSS para el contenedor `<section>`. */
   class?: string;
 }
 
-const { ingredients, servings, class: className } = Astro.props;
+const { slug, ingredients, servings, class: className } = Astro.props;
 ---
 
-<section aria-labelledby="ingredientes-titulo" class:list={["rounded-2xl bg-surface-container-low p-space-lg shadow-sm", className]}>
+<section
+  aria-labelledby="ingredientes-titulo"
+  data-ingredient-checklist
+  data-recipe-slug={slug}
+  class:list={["rounded-2xl bg-surface-container-low p-space-lg shadow-sm", className]}
+>
   <h2 id="ingredientes-titulo" class="font-headline-md text-headline-md text-on-surface">
     Ingredientes
   </h2>
   <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">
-    Para {servings} porciones.
+    Para {servings} porciones ·
+    <span data-checklist-progress aria-live="polite">0 de {ingredients.length} listos</span>
   </p>
 
   <ul class="mt-space-md space-y-space-sm">
@@ -24,16 +39,34 @@ const { ingredients, servings, class: className } = Astro.props;
       ingredients.map((item) => {
         const quantity = formatQuantity(item);
         return (
-          <li class="flex items-center gap-space-sm rounded-lg bg-surface-container/50 p-2 font-body-md text-body-md text-on-surface">
-            <span class="font-bold text-primary" aria-hidden="true">✦</span>
-            <span class="flex-1">
-              <strong class="font-semibold">{item.name}</strong>
-              {quantity && <span>: {quantity}</span>}
-              {item.note && <span class="text-on-surface-variant"> ({item.note})</span>}
-            </span>
+          <li>
+            <label class="flex cursor-pointer items-center gap-space-sm rounded-lg bg-surface-container/50 p-2 font-body-md text-body-md text-on-surface has-[:checked]:text-on-surface-variant has-[:checked]:line-through">
+              <input
+                type="checkbox"
+                data-ingredient-id={item.id}
+                class="size-5 shrink-0 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container"
+              />
+              <span class="flex-1">
+                <strong class="font-semibold">{item.name}</strong>
+                {quantity && <span>: {quantity}</span>}
+                {item.note && <span class="text-on-surface-variant"> ({item.note})</span>}
+              </span>
+            </label>
           </li>
         );
       })
     }
   </ul>
 </section>
+
+<script>
+  import { initIngredientChecklist } from "../../scripts/ingredient-checklist";
+
+  const init = () =>
+    document
+      .querySelectorAll<HTMLElement>("[data-ingredient-checklist]")
+      .forEach(initIngredientChecklist);
+
+  init();
+  document.addEventListener("astro:after-swap", init);
+</script>
