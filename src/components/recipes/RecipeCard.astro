@@ -11,6 +11,7 @@ interface Props {
   variant?: "default" | "compact";
   loading?: "eager" | "lazy";
   showCategory?: boolean;
+  headingLevel?: "h2" | "h3" ;
   class?: string;
 }
 
@@ -19,9 +20,11 @@ const {
   variant = "default",
   loading = "lazy",
   showCategory = false,
+  headingLevel = "h3",
   class: className,
 } = Astro.props;
 
+const Heading = headingLevel;
 const href = recipeUrl(recipe.slug);
 const isCompact = variant === "compact";
 const categoryName = showCategory ? categoryMap[recipe.category]?.name : undefined;
@@ -44,7 +47,7 @@ const categoryName = showCategory ? categoryMap[recipe.category]?.name : undefin
       categoryName={categoryName}
     />
 
-    <h3
+    <Heading
       class:list={[
         "wrap-break-word font-headline-sm text-headline-sm text-on-surface",
         isCompact ? "line-clamp-1" : "line-clamp-2",
@@ -52,11 +55,10 @@ const categoryName = showCategory ? categoryMap[recipe.category]?.name : undefin
     >
       <a
         href={href}
-        class="after:absolute after:inset-0 hover:text-primary focus-visible:text-primary focus-visible:outline-none"
-      >
+        class="after:absolute after:inset-0 after:rounded-xl hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary-container"      >
         {recipe.title}
       </a>
-    </h3>
+    </Heading>
 
     <p
       class:list={[

@@ -39,14 +39,14 @@ const totalPages = Math.max(1, Math.ceil(recipes.length / PAGE_SIZE));
                 data-category={recipe.category}
                 hidden
             >
-                <RecipeCard recipe={recipe} showCategory class="h-full" />
-            </li>
+                <RecipeCard recipe={recipe} showCategory headingLevel="h2" class="h-full" />            </li>
         ))}
     </ul>
 
     <!-- La búsqueda o la categoría no devolvieron resultados -->
     <div data-cookbook-no-results hidden>
         <EmptyState
+            as="h2"
             title="No se encontraron recetas guardadas"
             description="Ninguna de tus recetas guardadas coincide con la búsqueda o la categoría elegida. Prueba con otra palabra, elige “Todas” o explora el catálogo completo."
             actionLabel="Explorar todas las recetas"
@@ -73,6 +73,7 @@ const totalPages = Math.max(1, Math.ceil(recipes.length / PAGE_SIZE));
     <!-- Todavía no hay ningún favorito -->
     <div data-cookbook-empty hidden>
         <EmptyState
+            as="h2"
             title="Tu recetario está vacío"
             description="Aún no has guardado recetas. Toca el marcador de cualquier receta para agregarla a tu colección."
             actionLabel="Explorar todas las recetas"
