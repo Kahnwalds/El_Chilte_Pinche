@@ -1,0 +1,63 @@
+---
+/**
+ * Encabezado de Categorías (ECP-21): título, texto editorial, contador real y cinta de filtros.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Badge from '../ui/Badge.astro';
+import FilterChip from '../ui/FilterChip.astro';
+import { CATEGORY_FILTERS, ALL_CATEGORIES_FILTER } from "../../data/category-filters";
+
+interface Props {
+    /** Número real de categorías */
+    total: number;
+    class?: string;
+}
+
+const { total, class: className } = Astro.props;
+const countLabel = `${total} ${total === 1 ? "categoría" : "categorías"}`;
+---
+
+<section
+  data-category-header
+  class:list={["flex flex-col gap-space-md", className]}
+>
+  <div class="flex flex-wrap items-end justify-between gap-space-md">
+    <div class="min-w-0">
+      <SectionHeading
+        as="h1"
+        size="display"
+        uppercase
+        title="Categorías"
+        description="Navega por los pilares culinarios del desierto, la sierra y el mar norteño. Sabores forjados en leña de mezquite, chiltepín bravo y cazuelas centenarias."
+      />
+    </div>
+    <Badge tone="primary" class="shrink-0">
+      <span data-category-count>{countLabel}</span>
+    </Badge>
+  </div>
+
+  <nav aria-label="Filtros de categorías">
+    <ul
+      role="list"
+      class="-mx-margin-mobile flex snap-x gap-space-sm overflow-x-auto px-margin-mobile pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+    >
+      <li class="shrink-0 snap-start">
+        <FilterChip
+          text="Todas"
+          value={ALL_CATEGORIES_FILTER}
+          active
+          data-filter-group="category-tag"
+        />
+      </li>
+      {CATEGORY_FILTERS.map((filter) => (
+        <li class="shrink-0 snap-start">
+          <FilterChip
+            text={filter.label}
+            value={filter.key}
+            data-filter-group="category-tag"
+          />
+        </li>
+      ))}
+    </ul>
+  </nav>
+</section>
