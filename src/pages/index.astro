@@ -1,12 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Container from "../components/ui/Container.astro";
-import SectionHeading from "../components/ui/SectionHeading.astro";
 import HomeHero from "../components/home/HomeHero.astro";
 import FogonCallout from "../components/home/FogonCallout.astro";
 import FeaturedRecipesCarousel from "../components/carousel/FeaturedRecipesCarousel.astro";
 import { RECIPES } from "../data/recipes";
-
+import NorthernFoodSpotlight from "../components/home/NorthernFoodSpotlight.astro";
+import AboutSection from "../components/home/AboutSection.astro";
 const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 ---
 
@@ -19,19 +18,10 @@ const featuredRecipes = RECIPES.filter((recipe) => recipe.featured);
 
 	<FeaturedRecipesCarousel recipes={featuredRecipes} />
 
-	<!-- Ancla acordada para el enlace "nosotros" (/#nosotros). -->
-	<section
-		id="nosotros"
-		class="scroll-mt-24 bg-surface-container-low py-space-2xl"
-	>
-		<Container>
-			<SectionHeading
-				title="Nosotros"
-				eyebrow="Nuestra esencia"
-				uppercase
-			/>
-		</Container>
-	</section>
+	<NorthernFoodSpotlight />
+
+	<!-- Ancla acordada para el enlace "nosotros" (/#nosotros): el id vive dentro de AboutSection. -->
+	<AboutSection />
 
 	<FogonCallout />
 </BaseLayout>

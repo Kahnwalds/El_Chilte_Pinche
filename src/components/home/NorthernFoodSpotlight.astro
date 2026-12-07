@@ -1,0 +1,96 @@
+---
+// src/components/home/NorthernFoodSpotlight.astro
+// ECP-12 · Bloque editorial "Cultura y Sabor" (La comida norteña)
+import Button from "../ui/Button.astro"; // AJUSTAR si usas alias (p. ej. @components/ui/Button.astro)
+
+interface Props {
+  label?: string;
+  title?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  quote?: { title: string; text?: string };
+  paragraphs?: string[];
+  cta?: { label: string; href: string };
+}
+
+const {
+  label = "Cultura y Sabor",
+  title = "La comida norteña",
+  image = {
+    src: "images/categories/platillo-fuerte.webp", // AJUSTAR: imagen en /public/images
+    alt: "Cortes de carne asándose a las brasas junto a tortillas de harina recién hechas",
+    width: 960,
+    height: 1200,
+  },
+  quote = {
+    title: "Tradición de Rancho",
+    text: "Aquí la lumbre no se apura y el sabor se hereda.",
+  },
+  paragraphs = [
+    "La cocina del norte nace en el rancho: cortes de carne asados a fuego lento, tortillas de harina hechas a mano y salsas que despiertan con un poco de chiltepín.",
+    "Cada receta de este recetario conserva ese origen: instrucciones claras, ingredientes honestos y la historia de quien la cocinó primero.",
+  ],
+  cta = { label: "Explorar recetas", href: "/recetas" },
+} = Astro.props;
+---
+
+<section
+  aria-labelledby="cultura-sabor-title"
+  class="mx-auto grid max-w-7xl items-center gap-10 px-margin-mobile sm:px-margin py-16 md:grid-cols-2 md:gap-14 md:py-24"
+>
+  <!-- Imagen con overlay + tarjeta de cita superpuesta -->
+  <div class="relative">
+    <div class="relative overflow-hidden rounded-lg">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/5] w-full object-cover"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+
+    <figure
+      class="relative z-10 -mt-12 ml-auto mr-space-md max-w-xs rounded-lg bg-surface-container-lowest p-space-md text-on-surface shadow-md md:absolute md:-bottom-6 md:-right-6 md:mt-0 md:mr-0"
+    >
+      <figcaption class="text-lg font-bold">{quote.title}</figcaption>
+      {quote.text && <blockquote class="mt-1 text-sm text-on-surface-variant">{quote.text}</blockquote>}
+    </figure>
+  </div>
+
+  <!-- Columna editorial -->
+  <div class="text-on-surface">
+    <div class="flex items-center gap-space-sm text-primary">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-1.5.6-2.5 1.2-3.4"></path>
+        <path d="M8 19c1.5 1.3 6.5 1.3 8 0"></path>
+      </svg>
+      <span class="text-sm font-semibold">{label}</span>
+    </div>
+
+    <h2 id="cultura-sabor-title" class="mt-space-sm text-3xl font-bold md:text-4xl">{title}</h2>
+
+    <div class="mt-space-md space-y-space-md leading-relaxed text-on-surface-variant">
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+
+    <div class="mt-space-lg">
+      <Button href={cta.href} variant="primary" size="lg">{cta.label}</Button>
+    </div>
+  </div>
+</section>  
