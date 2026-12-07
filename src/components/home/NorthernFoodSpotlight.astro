@@ -1,0 +1,116 @@
+---
+// src/components/home/NorthernFoodSpotlight.astro
+// ECP-12 · Bloque editorial "Cultura & Sabor" (La comida norteña)
+import Container from "../ui/Container.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  image?: { src: string; alt: string; width: number; height: number };
+  quote?: { label: string; text: string };
+  paragraphs?: string[];
+  cta?: { label: string; href: string };
+}
+
+const {
+  eyebrow = "Cultura & Sabor",
+  title = "La comida norteña",
+  image = {
+    src: "/images/recipes/platillo-fuerte/carne-con-chile-colorado.webp",
+    alt: "Cortes de carne asándose a las brasas junto a tortillas de harina recién hechas",
+    width: 1200,
+    height: 900,
+  },
+  quote = {
+    label: "Tradición de Rancho",
+    text: "«Donde el desierto enseña que la sencillez y el buen carbón crean los sabores más profundos.»",
+  },
+  paragraphs = [
+    "En el norte de México, cocinar no es un simple acto cotidiano: es un rito de convivencia forjado entre el calor de las brasas, la inmensidad del semidesierto y el respeto absoluto a los ingredientes naturales.",
+    "Nuestra gastronomía celebra la calidad insuperable de los cortes de res criados en agostaderos libres, el tacto artesanal de las tortillas de harina sobaqueras estiradas al aire caliente, y esa joya diminuta pero feroz que es el chiltepín silvestre recolectado a mano en la sierra.",
+  ],
+  cta = { label: "Explorar Recetario Norteño", href: "/recetas" },
+} = Astro.props;
+---
+
+<section aria-label={title} class="bg-surface-container py-space-2xl">
+  <Container>
+    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+      <!-- Imagen 4:3 con degradado y tarjeta de cita superpuesta -->
+      <div class="relative aspect-[4/3] overflow-hidden rounded-lg shadow-md">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 size-full object-cover"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+          aria-hidden="true"
+        >
+        </div>
+
+        <figure
+          class="absolute bottom-space-md left-space-md max-w-[70%] rounded-lg bg-surface-container-lowest/90 p-space-sm shadow-sm backdrop-blur-sm"
+        >
+          <figcaption class="flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-wide text-primary">
+            <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            {quote.label}
+          </figcaption>
+          <blockquote class="mt-1 text-xs italic text-on-surface-variant">{quote.text}</blockquote>
+        </figure>
+      </div>
+
+      <!-- Columna editorial -->
+      <div>
+        <p class="mb-1 flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-widest text-secondary">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+          </svg>
+          {eyebrow}
+        </p>
+        <SectionHeading title={title} size="display" />
+
+        <div class="mt-space-md space-y-space-md font-body-md text-body-md text-on-surface-variant">
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="mt-space-lg">
+          <Button href={cta.href} variant="primary">
+            {cta.label}
+            <span slot="icon" class="order-last" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+              </svg>
+            </span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
