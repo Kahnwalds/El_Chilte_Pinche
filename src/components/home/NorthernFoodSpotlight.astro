@@ -1,96 +1,116 @@
 ---
 // src/components/home/NorthernFoodSpotlight.astro
-// ECP-12 · Bloque editorial "Cultura y Sabor" (La comida norteña)
-import Button from "../ui/Button.astro"; // AJUSTAR si usas alias (p. ej. @components/ui/Button.astro)
+// ECP-12 · Bloque editorial "Cultura & Sabor" (La comida norteña)
+import Container from "../ui/Container.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
 
 interface Props {
-  label?: string;
+  eyebrow?: string;
   title?: string;
   image?: { src: string; alt: string; width: number; height: number };
-  quote?: { title: string; text?: string };
+  quote?: { label: string; text: string };
   paragraphs?: string[];
   cta?: { label: string; href: string };
 }
 
 const {
-  label = "Cultura y Sabor",
+  eyebrow = "Cultura & Sabor",
   title = "La comida norteña",
   image = {
-    src: "images/categories/platillo-fuerte.webp", // AJUSTAR: imagen en /public/images
+    src: "/images/recipes/platillo-fuerte/carne-con-chile-colorado.webp",
     alt: "Cortes de carne asándose a las brasas junto a tortillas de harina recién hechas",
-    width: 960,
-    height: 1200,
+    width: 1200,
+    height: 900,
   },
   quote = {
-    title: "Tradición de Rancho",
-    text: "Aquí la lumbre no se apura y el sabor se hereda.",
+    label: "Tradición de Rancho",
+    text: "«Donde el desierto enseña que la sencillez y el buen carbón crean los sabores más profundos.»",
   },
   paragraphs = [
-    "La cocina del norte nace en el rancho: cortes de carne asados a fuego lento, tortillas de harina hechas a mano y salsas que despiertan con un poco de chiltepín.",
-    "Cada receta de este recetario conserva ese origen: instrucciones claras, ingredientes honestos y la historia de quien la cocinó primero.",
+    "En el norte de México, cocinar no es un simple acto cotidiano: es un rito de convivencia forjado entre el calor de las brasas, la inmensidad del semidesierto y el respeto absoluto a los ingredientes naturales.",
+    "Nuestra gastronomía celebra la calidad insuperable de los cortes de res criados en agostaderos libres, el tacto artesanal de las tortillas de harina sobaqueras estiradas al aire caliente, y esa joya diminuta pero feroz que es el chiltepín silvestre recolectado a mano en la sierra.",
   ],
-  cta = { label: "Explorar recetas", href: "/recetas" },
+  cta = { label: "Explorar Recetario Norteño", href: "/recetas" },
 } = Astro.props;
 ---
 
-<section
-  aria-labelledby="cultura-sabor-title"
-  class="mx-auto grid max-w-7xl items-center gap-10 px-margin-mobile sm:px-margin py-16 md:grid-cols-2 md:gap-14 md:py-24"
->
-  <!-- Imagen con overlay + tarjeta de cita superpuesta -->
-  <div class="relative">
-    <div class="relative overflow-hidden rounded-lg">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-        decoding="async"
-        class="aspect-[4/5] w-full object-cover"
-      />
-      <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
-        aria-hidden="true"
-      >
+<section aria-label={title} class="bg-surface-container py-space-2xl">
+  <Container>
+    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+      <!-- Imagen 4:3 con degradado y tarjeta de cita superpuesta -->
+      <div class="relative aspect-[4/3] overflow-hidden rounded-lg shadow-md">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 size-full object-cover"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+          aria-hidden="true"
+        >
+        </div>
+
+        <figure
+          class="absolute bottom-space-md left-space-md max-w-[70%] rounded-lg bg-surface-container-lowest/90 p-space-sm shadow-sm backdrop-blur-sm"
+        >
+          <figcaption class="flex items-center gap-1.5 font-label-sm text-label-sm uppercase tracking-wide text-primary">
+            <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            {quote.label}
+          </figcaption>
+          <blockquote class="mt-1 text-xs italic text-on-surface-variant">{quote.text}</blockquote>
+        </figure>
+      </div>
+
+      <!-- Columna editorial -->
+      <div>
+        <p class="mb-1 flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-widest text-secondary">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+          </svg>
+          {eyebrow}
+        </p>
+        <SectionHeading title={title} size="display" />
+
+        <div class="mt-space-md space-y-space-md font-body-md text-body-md text-on-surface-variant">
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <div class="mt-space-lg">
+          <Button href={cta.href} variant="primary">
+            {cta.label}
+            <span slot="icon" class="order-last" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+              </svg>
+            </span>
+          </Button>
+        </div>
       </div>
     </div>
-
-    <figure
-      class="relative z-10 -mt-12 ml-auto mr-space-md max-w-xs rounded-lg bg-surface-container-lowest p-space-md text-on-surface shadow-md md:absolute md:-bottom-6 md:-right-6 md:mt-0 md:mr-0"
-    >
-      <figcaption class="text-lg font-bold">{quote.title}</figcaption>
-      {quote.text && <blockquote class="mt-1 text-sm text-on-surface-variant">{quote.text}</blockquote>}
-    </figure>
-  </div>
-
-  <!-- Columna editorial -->
-  <div class="text-on-surface">
-    <div class="flex items-center gap-space-sm text-primary">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        class="h-6 w-6"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-1.5.6-2.5 1.2-3.4"></path>
-        <path d="M8 19c1.5 1.3 6.5 1.3 8 0"></path>
-      </svg>
-      <span class="text-sm font-semibold">{label}</span>
-    </div>
-
-    <h2 id="cultura-sabor-title" class="mt-space-sm text-3xl font-bold md:text-4xl">{title}</h2>
-
-    <div class="mt-space-md space-y-space-md leading-relaxed text-on-surface-variant">
-      {paragraphs.map((p) => <p>{p}</p>)}
-    </div>
-
-    <div class="mt-space-lg">
-      <Button href={cta.href} variant="primary" size="lg">{cta.label}</Button>
-    </div>
-  </div>
-</section>  
+  </Container>
+</section>

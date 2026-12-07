@@ -1,83 +1,103 @@
 ---
 // src/components/home/AboutSection.astro
-// ECP-12 · Sección "Nuestra Esencia / Nosotros" (destino del enlace #nosotros)
+// ECP-12 · Sección "Nuestra esencia / Nosotros" (destino del enlace /#nosotros)
+import Container from "../ui/Container.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 interface Stat {
   value: string;
   label: string;
+  color: string; // clase de color del token, p. ej. "text-primary"
 }
 
 interface Props {
   id?: string;
   title?: string;
+  eyebrow?: string;
+  /** HTML propio y estático (permite <strong>); no pasar contenido de usuarios. */
   paragraphs?: string[];
   image?: { src: string; alt: string; width: number; height: number };
   stats?: Stat[];
-  statsNote?: string;
 }
 
 const {
   id = "nosotros",
   title = "Nosotros",
+  eyebrow = "Nuestra esencia",
   paragraphs = [
-    "El Chilte Pinche nació para que ninguna receta del norte se quede en la memoria de una sola cocina. Reunimos la sazón de abuelas, tías y cocineros que aprendieron con lumbre y paciencia.",
-    "Queremos que cualquiera pueda cocinar un guiso, una salsa o una tortilla de harina con instrucciones claras, sin perder la historia que viene con cada plato.",
+    "<strong>El ChiltePinche</strong> nace como un tributo sincero a las cocinas familiares de los pueblos y rancherías del norte. A las cazuelas de barro en donde hervía el bistec ranchero al despuntar el alba y al tintineo del molcajete triturando granos de sal marina con chiltepines frescos.",
+    "Queremos que cualquier persona, sin importar dónde se encuentre, domine la técnica del marinado perfecto, logre la textura exacta de una tortilla que se infla en el comal y comprenda que la comida norteña es generosa, franca y hecha para compartirse alrededor de la mesa.",
   ],
   image = {
-    src: "images/recipes/tortillas/tortillas-de-maiz-azul.webp", // AJUSTAR: imagen en /public/images
-    alt: "Manos amasando tortillas de harina en una cocina de rancho",
-    width: 960,
-    height: 720,
+    src: "/images/recipes/tortillas/tortillas-de-maiz-azul.webp",
+    alt: "Una abuela y su nieta preparando mole en una cocina de rancho con cazuelas de barro y chiles secos",
+    width: 1200,
+    height: 800,
   },
   stats = [
-    { value: "+120", label: "Recetas testeadas" },
-    { value: "5", label: "Estados norteños" },
-    { value: "100%", label: "Sazón auténtico" },
+    { value: "+120", label: "Recetas Testeadas", color: "text-primary" },
+    { value: "5", label: "Estados Norteños", color: "text-secondary" },
+    { value: "100%", label: "Sazón Auténtico", color: "text-tertiary" },
   ],
-  statsNote = "Cifras de marca; pendientes de validación.",
 } = Astro.props;
-
-const titleId = `${id}-title`;
 ---
 
-<section
-  id={id}
-  aria-labelledby={titleId}
-  class="scroll-mt-24 bg-surface-container-high py-16 text-on-surface md:py-24"
->
-  <div class="mx-auto grid max-w-7xl items-center gap-10 px-margin-mobile sm:px-margin md:grid-cols-2 md:gap-14">
-    <!-- Texto: después de la imagen en móvil, a la izquierda en escritorio -->
-    <div class="order-2 md:order-1">
-      <h2 id={titleId} class="text-3xl font-bold md:text-4xl">{title}</h2>
+<!-- Cifras +120, 5 y 100%: contenido de marca pendiente de validación (ECP-12). -->
+<section id={id} aria-label={title} class="scroll-mt-24 bg-surface-container-low py-space-2xl">
+  <Container>
+    <div class="grid gap-10 md:grid-cols-2 md:items-stretch md:gap-14">
+      <!-- Texto: después de la imagen en móvil, a la izquierda en escritorio -->
+      <div class="order-2 md:order-1">
+        <p class="mb-1 flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-widest text-secondary">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-4"
+            aria-hidden="true"
+          >
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          {eyebrow}
+        </p>
+        <SectionHeading title={title} size="display" uppercase />
 
-      <div class="mt-space-md space-y-space-md leading-relaxed text-on-surface-variant">
-        {paragraphs.map((p) => <p>{p}</p>)}
+        <div class="mt-space-md space-y-space-md font-body-md text-body-md text-on-surface-variant">
+          {paragraphs.map((p) => <p set:html={p} />)}
+        </div>
+
+        <dl class="mt-space-lg grid grid-cols-3 gap-space-md rounded-lg bg-surface-container p-space-md">
+          {
+            stats.map((s) => (
+              <div class="flex flex-col-reverse">
+                <dt class="font-label-sm text-label-sm text-on-surface-variant">{s.label}</dt>
+                <dd class:list={["font-headline-md text-headline-md", s.color]}>{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
 
-      <dl class="mt-space-lg grid grid-cols-3 gap-space-md">
-        {
-          stats.map((s) => (
-            <div class="flex flex-col-reverse">
-              <dt class="text-sm text-on-surface-variant">{s.label}</dt>
-              <dd class="text-2xl font-bold text-primary md:text-3xl">{s.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      {statsNote && <p class="mt-space-sm text-xs text-on-surface-variant">{statsNote}</p>}
+      <!-- Imagen: misma altura que la columna de texto en escritorio, primero en móvil -->
+      <div class="order-1 md:order-2">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/2] size-full rounded-lg object-cover shadow-md md:aspect-auto"
+        />
+      </div>
     </div>
-
-    <!-- Imagen: antes del texto en móvil, a la derecha en escritorio -->
-    <div class="order-1 md:order-2">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-        decoding="async"
-        class="aspect-[4/3] w-full rounded-lg object-cover"
-      />
-    </div>
-  </div>
+  </Container>
 </section>
